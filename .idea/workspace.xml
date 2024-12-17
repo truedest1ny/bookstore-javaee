@@ -4,16 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Added script for database table">
+    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Implemented DAO for database access&#10;&#10;1. Added library &quot;postgresql&quot;&#10;2. Added interface BookDao and class BookDaoImpl implements this interface">
       <change afterPath="$PROJECT_DIR$/.idea/libraries/commons_lang3_3_17_0.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/postgresql_42_7_4.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/BookDao.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/BookDaoImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/bookstore_kozel.iml" beforeDir="false" afterPath="$PROJECT_DIR$/bookstore_kozel.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/Book.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/Book.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -97,7 +91,15 @@
       <option name="project" value="LOCAL" />
       <updated>1733917873601</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Implemented DAO for database access&#10;&#10;1. Added library &quot;postgresql&quot;&#10;2. Added interface BookDao and class BookDaoImpl implements this interface">
+      <option name="closed" value="true" />
+      <created>1734458597153</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1734458597153</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -115,6 +117,7 @@
     <MESSAGE value="Initial commit" />
     <MESSAGE value="Added Data class&#10; &#10; 1. Added class Book&#10; 2. All classes moved to package" />
     <MESSAGE value="Added script for database table" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added script for database table" />
+    <MESSAGE value="Implemented DAO for database access&#10;&#10;1. Added library &quot;postgresql&quot;&#10;2. Added interface BookDao and class BookDaoImpl implements this interface" />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented DAO for database access&#10;&#10;1. Added library &quot;postgresql&quot;&#10;2. Added interface BookDao and class BookDaoImpl implements this interface" />
   </component>
 </project>
