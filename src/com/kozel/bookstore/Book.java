@@ -87,7 +87,7 @@ public class Book {
 
     @Override
     public String toString() {
-        return "com.kozel.bookstore.Book{" +
+        return "Book {" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", isbn='" + isbn + '\'' +
@@ -95,6 +95,6 @@ public class Book {
                 ", author='" + author + '\'' +
                 ", publishedYear=" + publishedYear +
                 ", price=" + price +
-                '}';
+                '}' + "\n";
     }
 }
