@@ -1,10 +1,13 @@
-package com.kozel.bookstore;
+package com.kozel.bookstore.data.dao.impl;
+
+import com.kozel.bookstore.data.dao.BookDao;
+import com.kozel.bookstore.data.entity.Book;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class BookDaoImpl implements BookDao{
+public class BookDaoImpl implements BookDao {
 
     private static final String URL = "jdbc:postgresql://localhost:5432/bookstore_bh";
     private static final String USER = "postgres";

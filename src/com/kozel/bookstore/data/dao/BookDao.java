@@ -1,4 +1,6 @@
-package com.kozel.bookstore;
+package com.kozel.bookstore.data.dao;
+
+import com.kozel.bookstore.data.entity.Book;
 
 import java.util.List;
 

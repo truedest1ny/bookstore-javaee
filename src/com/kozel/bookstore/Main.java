@@ -1,5 +1,7 @@
 package com.kozel.bookstore;
 
+import com.kozel.bookstore.data.entity.Book;
+import com.kozel.bookstore.data.dao.impl.BookDaoImpl;
 import org.apache.commons.lang3.EnumUtils;
 
 import java.util.List;

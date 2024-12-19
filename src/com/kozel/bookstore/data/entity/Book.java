@@ -1,4 +1,4 @@
-package com.kozel.bookstore;
+package com.kozel.bookstore.data.entity;
 
 import java.math.BigDecimal;
 import java.util.Objects;

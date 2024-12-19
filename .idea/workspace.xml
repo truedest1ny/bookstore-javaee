@@ -4,10 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Implemented DAO for database access&#10;&#10;1. Added library &quot;postgresql&quot;&#10;2. Added interface BookDao and class BookDaoImpl implements this interface">
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/commons_lang3_3_17_0.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bookstore_kozel.iml" beforeDir="false" afterPath="$PROJECT_DIR$/bookstore_kozel.iml" afterDir="false" />
+    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Updated README.md">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/Book.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/entity/Book.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/BookDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/BookDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/BookDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -18,15 +19,15 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="master" />
+        <entry key="$PROJECT_DIR$" value="module1_dao" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -50,12 +51,16 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "module1__dao",
+    "git-widget-placeholder": "module2__service",
     "last_opened_file_path": "D:/Java - профессиональный уровень/Project/bookstore_kozel/commons-lang3-3.17.0.jar",
     "project.structure.last.edited": "Libraries",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
     "settings.editor.selected.configurable": "preferences.editor"
+  },
+  "keyToStringList": {
+    "ChangesTree.GroupingKeys": [
+    ]
   }
 }]]></component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
@@ -99,7 +104,23 @@
       <option name="project" value="LOCAL" />
       <updated>1734458597153</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Implemented the user interface to work with data via command line&#10;&#10;1. Added library &quot;commons-lang3&quot;&#10;2. Added in class Main methods for data manipulation via console">
+      <option name="closed" value="true" />
+      <created>1734459167757</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1734459167757</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Updated README.md">
+      <option name="closed" value="true" />
+      <created>1734459192757</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1734459192757</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -107,7 +128,19 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="module1_dao" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
@@ -118,6 +151,8 @@
     <MESSAGE value="Added Data class&#10; &#10; 1. Added class Book&#10; 2. All classes moved to package" />
     <MESSAGE value="Added script for database table" />
     <MESSAGE value="Implemented DAO for database access&#10;&#10;1. Added library &quot;postgresql&quot;&#10;2. Added interface BookDao and class BookDaoImpl implements this interface" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implemented DAO for database access&#10;&#10;1. Added library &quot;postgresql&quot;&#10;2. Added interface BookDao and class BookDaoImpl implements this interface" />
+    <MESSAGE value="Implemented the user interface to work with data via command line&#10;&#10;1. Added library &quot;commons-lang3&quot;&#10;2. Added in class Main methods for data manipulation via console" />
+    <MESSAGE value="Updated README.md" />
+    <option name="LAST_COMMIT_MESSAGE" value="Updated README.md" />
   </component>
 </project>
