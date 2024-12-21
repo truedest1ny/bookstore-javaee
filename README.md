@@ -10,7 +10,7 @@ You must have a **database**, that meets  the following *criteria*:
 
 ### Application description
 
-There is a [data class](src/com/kozel/bookstore/Book.java) `Book` used in application, which contains following fields:
+There is a [data class](src/com/kozel/bookstore/data/entity/Book.java) `Book` used in application, which contains following fields:
 
 - (required) *Long* field `id`;
 - (required) *String* field `name`;
@@ -20,7 +20,7 @@ There is a [data class](src/com/kozel/bookstore/Book.java) `Book` used in applic
 - (required) *Integer* field `published_year`;
 - *BigDecimal* field `price`.
 
-There is also an [interface](src/com/kozel/bookstore/BookDao.java) `BookDao` that interacts with the database and includes CRUD and some other methods:
+There is also an [interface](src/com/kozel/bookstore/data/dao/BookDao.java) `BookDao` that interacts with the database and includes CRUD and some other methods:
 
 - `Long addBook(Book book)` that adds a book to a database;
 - `Book getById(Long id)` that finds a book by its *id* in a database;
@@ -33,6 +33,6 @@ There is also an [interface](src/com/kozel/bookstore/BookDao.java) `BookDao` tha
 - `void createRS(Book book)` that adds a book to a database using ***ResultSet*** methods;
 - `void printTableInfo()` that displays information of a database table ***books***;
 
-[Class](src/com/kozel/bookstore/BookDaoImpl.java) `BookDaoImpl` implements interface `BookDao` and carries out the methods described above.
+[Class](src/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java) `BookDaoImpl` implements interface `BookDao` and carries out the methods described above.
 
 [Class](src/com/kozel/bookstore/Main.java) `Main` releases the logic of user interaction via command line, where user can input some commands `(ADD, GET, DELETE, EXIT)` for working with data about books.
