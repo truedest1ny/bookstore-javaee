@@ -1,5 +1,6 @@
 package com.kozel.bookstore.data.dao.impl;
 
+import com.kozel.bookstore.data.connection.DataSource;
 import com.kozel.bookstore.data.dao.BookDao;
 import com.kozel.bookstore.data.entity.Book;
 
@@ -9,15 +10,14 @@ import java.util.List;
 
 public class BookDaoImpl implements BookDao {
 
-    private static final String URL = "jdbc:postgresql://localhost:5432/bookstore_bh";
-    private static final String USER = "postgres";
-    private static final String PASSWORD = "root";
     private static final String ADD_BOOK_SQL =
             "INSERT INTO books (name, isbn, cover, author, published_year, price) VALUES (?, ?, ?, ?, ?, ?)";
     private static final String GET_ID_ADD_SQL =
             "SELECT id FROM books WHERE isbn = ?";
     private static final String GET_ALL_SQL_SHORT =
             "SELECT id, name, author, published_year FROM books";
+    private static final String GET_ALL_SQL =
+            "SELECT id, name, isbn, cover, author, published_year, price FROM books";
 
     private static final String GET_BY_ID_SQL =
             "SELECT id, name, isbn, cover, author, published_year, price FROM books WHERE id = ?";
@@ -37,14 +37,15 @@ public class BookDaoImpl implements BookDao {
     private static final String SELECT_RESULTSET_SQL =
             "SELECT id, name, isbn, cover, author, published_year, price FROM books";
 
+    private final DataSource dataSource;
 
-
-
-
+    public BookDaoImpl(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
 
     @Override
     public Long addBook(Book book) {
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection connection = dataSource.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(ADD_BOOK_SQL);
 
                 statement.setString(1, book.getName());
@@ -74,11 +75,36 @@ public class BookDaoImpl implements BookDao {
         }
     }
 
+    @Override
+    public List<Book> getAll() {
+
+        List<Book> books = new ArrayList<>();
+
+        try (Connection connection = dataSource.getConnection()) {
+            Statement statement = connection.createStatement();
+
+
+            ResultSet resultSet = statement.executeQuery(GET_ALL_SQL);
+
+            while (resultSet.next())
+            {
+                Book book = process(resultSet);
+                books.add(book);
+            }
+
+
+        } catch (SQLException exception){
+            throw new RuntimeException(exception);
+        }
+
+        return books;
+    }
+
     public List<Book> GetBookShort() {
 
         List<Book> books = new ArrayList<>();
 
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection connection = dataSource.getConnection()) {
             Statement statement = connection.createStatement();
 
 
@@ -106,7 +132,7 @@ public class BookDaoImpl implements BookDao {
 
     @Override
     public Book getById(Long id) {
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection connection = dataSource.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(GET_BY_ID_SQL);
             statement.setLong(1, id);
             ResultSet resultSet = statement.executeQuery();
@@ -122,7 +148,7 @@ public class BookDaoImpl implements BookDao {
 
     @Override
     public Book getByIsbn(String isbn) {
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection connection = dataSource.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(GET_BY_ISBN_SQL);
             statement.setString(1, isbn);
             ResultSet resultSet = statement.executeQuery();
@@ -142,7 +168,7 @@ public class BookDaoImpl implements BookDao {
 
         List<Book> books = new ArrayList<>();
 
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection connection = dataSource.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(GET_BY_AUTHOR_SQL);
             statement.setString(1, author);
             ResultSet resultSet = statement.executeQuery();
@@ -162,7 +188,7 @@ public class BookDaoImpl implements BookDao {
     @Override
     public Book update(Book book) {
 
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection connection = dataSource.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(UPDATE_SQL);
 
             statement.setString(1, book.getName());
@@ -187,7 +213,7 @@ public class BookDaoImpl implements BookDao {
     @Override
     public boolean deleteById(Long id) {
 
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection connection = dataSource.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(DELETE_BY_ID_SQL);
 
             statement.setLong(1, id);
@@ -201,7 +227,7 @@ public class BookDaoImpl implements BookDao {
 
     @Override
     public long countAll() {
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection connection = dataSource.getConnection()) {
             Statement statement = connection.createStatement();
 
             ResultSet resultSet = statement.executeQuery(COUNT_ALL_SQL);
@@ -222,7 +248,7 @@ public class BookDaoImpl implements BookDao {
     @Override
     public boolean updateRS(Book book) {
 
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection connection = dataSource.getConnection()) {
             Statement statement = connection.createStatement(
                     ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
 
@@ -259,7 +285,7 @@ public class BookDaoImpl implements BookDao {
 
     @Override
     public void createRS(Book book) {
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection connection = dataSource.getConnection()) {
             Statement statement = connection.createStatement(
                     ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
 
@@ -285,7 +311,7 @@ public class BookDaoImpl implements BookDao {
     }
     @Override
     public void printTableInfo() {
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD)) {
+        try (Connection connection = dataSource.getConnection()) {
             Statement statement = connection.createStatement();
 
             ResultSet resultSet = statement.executeQuery(SELECT_RESULTSET_SQL);
@@ -317,6 +343,7 @@ public class BookDaoImpl implements BookDao {
         book.setPrice(resultSet.getBigDecimal("price"));
         return book;
     }
+
 
     private String isNullable(int isNull) {
         if (isNull == 0) {

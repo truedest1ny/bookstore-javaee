@@ -1,5 +1,8 @@
 package com.kozel.bookstore;
 
+import com.kozel.bookstore.data.connection.DataSource;
+import com.kozel.bookstore.data.connection.impl.DataSourceImpl;
+import com.kozel.bookstore.data.dao.BookDao;
 import com.kozel.bookstore.data.entity.Book;
 import com.kozel.bookstore.data.dao.impl.BookDaoImpl;
 import org.apache.commons.lang3.EnumUtils;
@@ -17,8 +20,12 @@ public class Main {
 
     public static void main(String[] args){
 
+        final String URL = "jdbc:postgresql://localhost:5432/bookstore_bh";
+        final String USER = "postgres";
+        final String PASSWORD = "root";
 
-        BookDaoImpl bookDao = new BookDaoImpl();
+        DataSource dataSource = new DataSourceImpl(URL, USER, PASSWORD);
+        BookDao bookDao = new BookDaoImpl(dataSource);
 
         printCommands();
         commandHandler(bookDao);
@@ -36,7 +43,7 @@ public class Main {
                 "delete {id} - delete book from database, where {id} - book id in database\n" +
                 "exit - close program \n");
     }
-    private static void commandALL(BookDaoImpl bookDao)
+    private static void commandALL(BookDao bookDao)
     {
         List<Book> books = bookDao.GetBookShort();
         for (Book book : books) {
@@ -49,7 +56,7 @@ public class Main {
         }
     }
 
-    private static void commandGET (BookDaoImpl bookDao, String[] str)
+    private static void commandGET (BookDao bookDao, String[] str)
     {
         try {
             Book book = bookDao.getById(Long.decode(str[1]));
@@ -63,7 +70,7 @@ public class Main {
             System.out.println("Inputted invalid value!");
         }
     }
-    private static void commandDELETE(BookDaoImpl bookDao, String[] str)
+    private static void commandDELETE(BookDao bookDao, String[] str)
     {
         try {
             if (bookDao.deleteById(Long.decode(str[1]))) {
@@ -76,7 +83,7 @@ public class Main {
         }
     }
 
-    private static void commandHandler(BookDaoImpl bookDao){
+    private static void commandHandler(BookDao bookDao){
 
         Scanner scanner = new Scanner(System.in);
 
