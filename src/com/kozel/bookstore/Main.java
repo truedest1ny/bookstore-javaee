@@ -21,10 +21,10 @@ public class Main {
 
     while (true) {
         try {
-            DataSource dataSource = ConnectionProperties.getProperties(
-                    "URL_LOCAL",
-                    "USER_LOCAL",
-                    "PASSWORD_LOCAL");
+            DataSource dataSource = ConnectionProperties.getPropertiesRemote(
+                    "URI_REMOTE",
+                    "USER_REMOTE",
+                    "PASSWORD_REMOTE");
 
             BookDao bookDao = new BookDaoImpl(dataSource);
             DataMapper dataMapper = new DataMapperImpl();

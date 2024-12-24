@@ -18,7 +18,7 @@ INSERT INTO books (name, isbn, cover_id, author, published_year, price) VALUES
 	('Pride and Prejudice', '9781778731211', (SELECT id FROM covers WHERE enum_value = 'HARD'), 'Jane Austen', 2013, 12.16),
 	('Wuthering Heights', '9781232452387', (SELECT id FROM covers WHERE enum_value = 'SOFT'), 'Emily Bronte', 1989, 7.99),
 	('Jane Eyre', '9787855663312', (SELECT id FROM covers WHERE enum_value = 'SPECIAL'), 'Charlotte Bronte', 2007, 12.14),
-	('Don Quixote', '9781732366511', (SELECT id FROM covers WHERE enum_value = 'SOFT'), 'Miguel de Cervantes', 2015, 40.02),
+	('Gone with the Wind (part 1)', '9785665788799', (SELECT id FROM covers WHERE enum_value = 'SPECIAL'), 'Margaret Mitchell', 2008, 16.74),
 	('Moby Dick', '9781213561795', (SELECT id FROM covers WHERE enum_value = 'HARD'), 'Herman Melville', 2014, 13.13),
 	('The Scarlet Letter', '9784564231667', (SELECT id FROM covers WHERE enum_value = 'HARD'), 'Nathaniel Hawthorne', 2010, 23.56),
 	('Gulliver Travels', '9781364327811', (SELECT id FROM covers WHERE enum_value = 'SPECIAL'), 'Jonathan Swift', 1999, 78.11),
