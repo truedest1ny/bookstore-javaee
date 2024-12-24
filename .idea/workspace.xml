@@ -4,13 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Added Application Service Layer&#10;&#10;1.ConsoleInteractor with its implementation moved to service package;&#10;2.Added some Data Transfer Objects (BookDto and BookDtoShowing);&#10;3.Added DataMapper and its implementation, which converts objects of different types used in the application;&#10;4.Added BookService and its implementation;&#10;5.ConsoleInteractor now works with BookService instead of BookDao.">
-      <change afterPath="$PROJECT_DIR$/Database/scheme.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Database/BOOKS.sql" beforeDir="false" afterPath="$PROJECT_DIR$/Database/data.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" afterDir="false" />
+    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Enum used in DTO and entity is placed in a separate table in the database&#10;&#10;1.Removed methods updateRS, createRS, printTableInfo;&#10;2.Reworked database queries with the introduction of data from two tables;&#10;3.The data and database schema are in separate .sql files;&#10;4.Corrected enum view in classes that use it.">
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/entity/Book.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/entity/Book.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/ConsoleInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/ConsoleInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/ConsoleInteractorImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/ConsoleInteractorImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/BookDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/BookDto.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -170,7 +167,15 @@
       <option name="project" value="LOCAL" />
       <updated>1735041403202</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="Enum used in DTO and entity is placed in a separate table in the database&#10;&#10;1.Removed methods updateRS, createRS, printTableInfo;&#10;2.Reworked database queries with the introduction of data from two tables;&#10;3.The data and database schema are in separate .sql files;&#10;4.Corrected enum view in classes that use it.">
+      <option name="closed" value="true" />
+      <created>1735059109090</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1735059109090</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -209,17 +214,7 @@
     <MESSAGE value="Added an interface ConsoleInteractor and class ConsoleInteractorImpl&#10;&#10;The logic of console interaction with the user is moved to a class ConsoleInteractorImpl" />
     <MESSAGE value="Added the ability to get DB connection parameters from a file (.properties)" />
     <MESSAGE value="Added Application Service Layer&#10;&#10;1.ConsoleInteractor with its implementation moved to service package;&#10;2.Added some Data Transfer Objects (BookDto and BookDtoShowing);&#10;3.Added DataMapper and its implementation, which converts objects of different types used in the application;&#10;4.Added BookService and its implementation;&#10;5.ConsoleInteractor now works with BookService instead of BookDao." />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Application Service Layer&#10;&#10;1.ConsoleInteractor with its implementation moved to service package;&#10;2.Added some Data Transfer Objects (BookDto and BookDtoShowing);&#10;3.Added DataMapper and its implementation, which converts objects of different types used in the application;&#10;4.Added BookService and its implementation;&#10;5.ConsoleInteractor now works with BookService instead of BookDao." />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java</url>
-          <line>69</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <MESSAGE value="Enum used in DTO and entity is placed in a separate table in the database&#10;&#10;1.Removed methods updateRS, createRS, printTableInfo;&#10;2.Reworked database queries with the introduction of data from two tables;&#10;3.The data and database schema are in separate .sql files;&#10;4.Corrected enum view in classes that use it." />
+    <option name="LAST_COMMIT_MESSAGE" value="Enum used in DTO and entity is placed in a separate table in the database&#10;&#10;1.Removed methods updateRS, createRS, printTableInfo;&#10;2.Reworked database queries with the introduction of data from two tables;&#10;3.The data and database schema are in separate .sql files;&#10;4.Corrected enum view in classes that use it." />
   </component>
 </project>

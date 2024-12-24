@@ -1,7 +1,5 @@
 package com.kozel.bookstore.service.dto;
 
-import com.kozel.bookstore.data.entity.Book;
-
 import java.math.BigDecimal;
 import java.util.Objects;
 

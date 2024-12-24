@@ -1,6 +1,5 @@
 package com.kozel.bookstore.service.consoleInteracor;
 
-import com.kozel.bookstore.service.consoleInteracor.ConsoleInteractor;
 
 import com.kozel.bookstore.service.BookService;
 import com.kozel.bookstore.service.dto.BookDto;

@@ -29,7 +29,7 @@ public class BookDaoImpl implements BookDao {
                     " JOIN covers cv ON bk.cover_id = cv.id WHERE bk.isbn = ?";
     private static final String GET_BY_AUTHOR_SQL =
             "SELECT bk.id, bk.name, bk.isbn, cv.enum_value, bk.author, bk.published_year, bk.price FROM books bk" +
-                    " JOIN covers cv ON bk.cover_id = cv.id WHERE bk.author = ?";;
+                    " JOIN covers cv ON bk.cover_id = cv.id WHERE bk.author = ?";
 
     private static final String UPDATE_SQL =
             "UPDATE books SET " +
