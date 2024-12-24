@@ -11,31 +11,41 @@ import java.util.List;
 public class BookDaoImpl implements BookDao {
 
     private static final String ADD_BOOK_SQL =
-            "INSERT INTO books (name, isbn, cover, author, published_year, price) VALUES (?, ?, ?, ?, ?, ?)";
+            "INSERT INTO books (name, isbn, cover_id, author, published_year, price) " +
+                        "VALUES (?, ?, (SELECT id FROM covers WHERE enum_value = ?), ?, ?, ?)";
     private static final String GET_ID_ADD_SQL =
             "SELECT id FROM books WHERE isbn = ?";
-    private static final String GET_ALL_SQL_SHORT =
-            "SELECT id, name, author, published_year FROM books";
+
     private static final String GET_ALL_SQL =
-            "SELECT id, name, isbn, cover, author, published_year, price FROM books";
+            "SELECT bk.id, bk.name, bk.isbn, cv.enum_value, bk.author, bk.published_year, bk.price FROM books bk" +
+                    " JOIN covers cv ON bk.cover_id = cv.id ORDER BY bk.id";
 
     private static final String GET_BY_ID_SQL =
-            "SELECT id, name, isbn, cover, author, published_year, price FROM books WHERE id = ?";
+            "SELECT bk.id, bk.name, bk.isbn, cv.enum_value, bk.author, bk.published_year, bk.price FROM books bk" +
+                    " JOIN covers cv ON bk.cover_id = cv.id WHERE bk.id = ?";
 
     private static final String GET_BY_ISBN_SQL =
-            "SELECT id, name, isbn, cover, author, published_year, price FROM books WHERE isbn = ?";
+            "SELECT bk.id, bk.name, bk.isbn, cv.enum_value, bk.author, bk.published_year, bk.price FROM books bk" +
+                    " JOIN covers cv ON bk.cover_id = cv.id WHERE bk.isbn = ?";
     private static final String GET_BY_AUTHOR_SQL =
-            "SELECT id, name, isbn, cover, author, published_year, price FROM books WHERE author = ?";
+            "SELECT bk.id, bk.name, bk.isbn, cv.enum_value, bk.author, bk.published_year, bk.price FROM books bk" +
+                    " JOIN covers cv ON bk.cover_id = cv.id WHERE bk.author = ?";;
 
     private static final String UPDATE_SQL =
-            "UPDATE books SET name = ?, isbn = ?, cover = ?, author = ?, published_year = ?, price = ? WHERE id = ?";
+            "UPDATE books SET " +
+                    "name = ?, " +
+                    "isbn = ?, " +
+                    "cover_id = (SELECT id FROM covers WHERE enum_value = ?), " +
+                    "author = ?, " +
+                    "published_year = ?, " +
+                    "price = ? " +
+                    "WHERE id = ?";
     private static final String DELETE_BY_ID_SQL =
             "DELETE FROM books WHERE id = ?";
 
     private static final String COUNT_ALL_SQL =
             "SELECT COUNT (id) FROM books";
-    private static final String SELECT_RESULTSET_SQL =
-            "SELECT id, name, isbn, cover, author, published_year, price FROM books";
+
 
     private final DataSource dataSource;
 
@@ -216,114 +226,16 @@ public class BookDaoImpl implements BookDao {
 
     }
 
-    @Override
-    public boolean updateRS(Book book) {
-
-        try (Connection connection = dataSource.getConnection()) {
-            Statement statement = connection.createStatement(
-                    ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-
-            ResultSet resultSet = statement.executeQuery(SELECT_RESULTSET_SQL);
-
-            boolean checker = false;
-
-          while (resultSet.next())
-          {
-              if (resultSet.getLong("id") == book.getId())
-              {
-                  resultSet.updateString("name", book.getName());
-                  resultSet.updateString("isbn", book.getIsbn());
-                  resultSet.updateString("cover", book.getCover().toString());
-                  resultSet.updateString("author", book.getAuthor());
-                  resultSet.updateInt("published_year", book.getPublishedYear());
-                  resultSet.updateBigDecimal("price", book.getPrice());
-                  resultSet.updateRow();
-
-                  checker = true;
-
-                  break;
-              }
-          }
-            return checker;
-
-        } catch (SQLException exception){
-            throw new RuntimeException(exception);
-        }
-
-    }
-
-
-
-    @Override
-    public void createRS(Book book) {
-        try (Connection connection = dataSource.getConnection()) {
-            Statement statement = connection.createStatement(
-                    ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-
-            ResultSet resultSet = statement.executeQuery(SELECT_RESULTSET_SQL);
-
-                    resultSet.moveToInsertRow();
-
-                    resultSet.updateString("name", book.getName());
-                    resultSet.updateString("isbn", book.getIsbn());
-                    resultSet.updateString("cover", book.getCover().toString());
-                    resultSet.updateString("author", book.getAuthor());
-                    resultSet.updateInt("published_year", book.getPublishedYear());
-                    resultSet.updateBigDecimal("price", book.getPrice());
-                    resultSet.insertRow();
-                    resultSet.moveToCurrentRow();
-
-            }
-
-        catch (SQLException exception){
-            throw new RuntimeException(exception);
-        }
-
-    }
-    @Override
-    public void printTableInfo() {
-        try (Connection connection = dataSource.getConnection()) {
-            Statement statement = connection.createStatement();
-
-            ResultSet resultSet = statement.executeQuery(SELECT_RESULTSET_SQL);
-            ResultSetMetaData resultSetMetaData = resultSet.getMetaData();
-            resultSet.next();
-
-                for (int i = 0; i < resultSetMetaData.getColumnCount(); i++) {
-                    System.out.println("\tColumn Name: '" + resultSetMetaData.getColumnLabel (i + 1) + "', \t \t \t" +
-                            "\tColumn Size: " + resultSetMetaData.getColumnDisplaySize (i + 1) + ", " +
-                            "\tData Type: '" + resultSetMetaData.getColumnTypeName (i + 1) + "', " +
-                            "\tAllows NULL: " + isNullable(resultSetMetaData.isNullable (i + 1)));
-
-            }
-
-        } catch (SQLException exception){
-            throw new RuntimeException(exception);
-        }
-
-    }
-
     private Book process (ResultSet resultSet) throws SQLException{
         Book book = new Book();
         book.setId(resultSet.getLong("id"));
         book.setName(resultSet.getString("name"));
         book.setIsbn(resultSet.getString("isbn"));
-        book.setCover(Book.Cover.valueOf(resultSet.getString("cover")));
+        book.setCover(Book.Cover.valueOf(resultSet.getString("enum_value")));
         book.setAuthor(resultSet.getString("author"));
         book.setPublishedYear(resultSet.getInt("published_year"));
         book.setPrice(resultSet.getBigDecimal("price"));
         return book;
-    }
-
-
-    private String isNullable(int isNull) {
-        if (isNull == 0) {
-            return "no";
-        }
-        else if (isNull == 1) {
-            return "yes";
-        }
-       return "unknown";
     }
 
 

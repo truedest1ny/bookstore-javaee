@@ -14,7 +14,9 @@ public class Book {
 
     public enum Cover
     {
-        SOFT, HARD, SPECIAL
+        SOFT,
+        HARD,
+        SPECIAL,
     }
 
     public Long getId() {

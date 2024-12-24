@@ -14,9 +14,7 @@ public interface BookDao {
     Book update(Book book);
     boolean deleteById (Long id);
     long countAll();
-    boolean updateRS(Book book);
-    void createRS(Book book);
-    void printTableInfo();
+
 
 
 

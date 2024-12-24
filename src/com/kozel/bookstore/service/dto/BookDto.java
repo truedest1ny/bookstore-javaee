@@ -15,7 +15,9 @@ public class BookDto {
     private BigDecimal price;
 
     public enum Cover {
-        SOFT, HARD, SPECIAL
+        SOFT,
+        HARD,
+        SPECIAL,
     }
 
     public Long getId() {
