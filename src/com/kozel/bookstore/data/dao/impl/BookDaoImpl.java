@@ -100,35 +100,6 @@ public class BookDaoImpl implements BookDao {
         return books;
     }
 
-    public List<Book> GetBookShort() {
-
-        List<Book> books = new ArrayList<>();
-
-        try (Connection connection = dataSource.getConnection()) {
-            Statement statement = connection.createStatement();
-
-
-            ResultSet resultSet = statement.executeQuery(GET_ALL_SQL_SHORT);
-
-            while (resultSet.next())
-            {
-                Book book = new Book();
-
-                book.setId(resultSet.getLong("id"));
-                book.setName(resultSet.getString("name"));
-                book.setAuthor(resultSet.getString("author"));
-                book.setPublishedYear(resultSet.getInt("published_year"));
-
-                books.add(book);
-            }
-
-
-        } catch (SQLException exception){
-            throw new RuntimeException(exception);
-        }
-
-        return books;
-    }
 
     @Override
     public Book getById(Long id) {

@@ -1,17 +1,18 @@
-package com.kozel.bookstore.controller.impl;
+package com.kozel.bookstore.service.consoleInteracor;
 
-import com.kozel.bookstore.controller.ConsoleInteractor;
-import com.kozel.bookstore.data.dao.BookDao;
-import com.kozel.bookstore.data.entity.Book;
+import com.kozel.bookstore.service.consoleInteracor.ConsoleInteractor;
+
+import com.kozel.bookstore.service.BookService;
+import com.kozel.bookstore.service.dto.BookDto;
 import org.apache.commons.lang3.EnumUtils;
-import java.util.List;
+
 import java.util.Scanner;
 
 public class ConsoleInteractorImpl implements ConsoleInteractor {
     @Override
-    public void initialization(BookDao bookDao) {
+    public void initialization(BookService bookService) {
         printCommands();
-        commandHandler(bookDao);
+        commandHandler(bookService);
     }
 
     @Override
@@ -24,7 +25,7 @@ public class ConsoleInteractorImpl implements ConsoleInteractor {
     }
 
     @Override
-    public void commandHandler(BookDao bookDao) {
+    public void commandHandler(BookService bookService) {
 
         Scanner scanner = new Scanner(System.in);
 
@@ -36,15 +37,15 @@ public class ConsoleInteractorImpl implements ConsoleInteractor {
             if (EnumUtils.isValidEnum(ConsoleInteractor.commands.class, str[0])) {
                 switch (ConsoleInteractor.commands.valueOf(str[0])) {
                     case ALL: {
-                        commandAll(bookDao);
+                        commandAll(bookService);
                         break;
                     }
                     case GET: {
-                        commandGet(bookDao, str);
+                        commandGet(bookService, str);
                         break;
                     }
                     case DELETE: {
-                        commandDelete(bookDao, str);
+                        commandDelete(bookService, str);
                         break;
                     }
                     case EXIT: {
@@ -61,41 +62,28 @@ public class ConsoleInteractorImpl implements ConsoleInteractor {
     }
 
     @Override
-    public void commandAll(BookDao bookDao) {
-        List<Book> books = bookDao.GetBookShort();
-        for (Book book : books) {
-            System.out.println(
-                    "id - " + book.getId() +
-                            ", name - " + book.getName() +
-                            ", author -" + book.getAuthor() +
-                            ", published_year - " + book.getPublishedYear());
-
+    public void commandAll(BookService bookService) {
+            System.out.println(bookService.getBooksDtoShort());
         }
-    }
 
     @Override
-    public void commandGet(BookDao bookDao, String[] str) {
+    public void commandGet(BookService bookService, String[] str) {
         try {
-            Book book = bookDao.getById(Long.decode(str[1]));
-            if (book != null) {
-                System.out.println(book);
+            BookDto bookDto = bookService.getById(Long.decode(str[1]));
+            if (bookDto != null) {
+                System.out.println(bookDto);
             } else {
                 System.out.println("There is no book with such id");
             }
-
         } catch (NumberFormatException exception) {
             System.out.println("Inputted invalid value!");
         }
     }
 
     @Override
-    public void commandDelete(BookDao bookDao, String[] str) {
+    public void commandDelete(BookService bookService, String[] str) {
         try {
-            if (bookDao.deleteById(Long.decode(str[1]))) {
-                System.out.println("Done!");
-            } else {
-                System.out.println("There is no book with such id");
-            }
+            bookService.delete(Long.decode(str[1]));
         } catch (NumberFormatException exception) {
             System.out.println("Inputted invalid value!");
         }

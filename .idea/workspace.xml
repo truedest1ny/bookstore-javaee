@@ -4,15 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Added an interface ConsoleInteractor and class ConsoleInteractorImpl&#10;&#10;The logic of console interaction with the user is moved to a class ConsoleInteractorImpl">
-      <change afterPath="$PROJECT_DIR$/resources/application.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/connection/ConnectionProperties.java" afterDir="false" />
+    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Added the ability to get DB connection parameters from a file (.properties)">
+      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/BookService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/ConsoleInteractor.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/BookDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/BookDtoShowing.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/impl/BookServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/mapper/DataMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/mapper/DataMapperImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bookstore_kozel.iml" beforeDir="false" afterPath="$PROJECT_DIR$/bookstore_kozel.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/controller/ConsoleInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/controller/ConsoleInteractor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/controller/ConsoleInteractor.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/controller/impl/ConsoleInteractorImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/ConsoleInteractorImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/connection/DataSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/connection/DataSource.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/connection/impl/DataSourceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/connection/impl/DataSourceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/BookDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/BookDao.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -156,7 +161,15 @@
       <option name="project" value="LOCAL" />
       <updated>1734814314908</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Added the ability to get DB connection parameters from a file (.properties)">
+      <option name="closed" value="true" />
+      <created>1734977133553</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1734977133553</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -193,6 +206,7 @@
     <MESSAGE value="Updated README.md&#10;&#10;Fixed references to classes and interfaces" />
     <MESSAGE value="Added a class that implements a connection to the database&#10;&#10;1. Added interface DataSource and its implementation DataSourceImpl&#10;2. Injected BookDao's dependence on DataSource" />
     <MESSAGE value="Added an interface ConsoleInteractor and class ConsoleInteractorImpl&#10;&#10;The logic of console interaction with the user is moved to a class ConsoleInteractorImpl" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added an interface ConsoleInteractor and class ConsoleInteractorImpl&#10;&#10;The logic of console interaction with the user is moved to a class ConsoleInteractorImpl" />
+    <MESSAGE value="Added the ability to get DB connection parameters from a file (.properties)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added the ability to get DB connection parameters from a file (.properties)" />
   </component>
 </project>

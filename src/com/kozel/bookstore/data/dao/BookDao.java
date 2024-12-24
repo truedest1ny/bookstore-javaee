@@ -9,7 +9,6 @@ public interface BookDao {
     Long addBook(Book book);
     Book getById(Long id);
     List<Book> getAll();
-    List<Book> GetBookShort();
     Book getByIsbn(String isbn);
     List<Book> findByAuthor(String author);
     Book update(Book book);
