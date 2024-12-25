@@ -1,16 +1,19 @@
-# Hometask #1 (Data Access Object)
+# Bookstore application
 
 ### Launch instructions
 
 You must have a **database**, that meets  the following *criteria*:
 
-- The connection is made using the protocol `jdbc:postgresql` and port ***5432***;
-- Database name: `bookstore_bh`;
-- Login : `postgres`, password: `root`.
+- The connection is made using the *protocol* `jdbc:postgresql` and *port* ***5432***;
+- *Database name*: `bookstore_bh`;
+- *Login* : `postgres`, *password*: see in a file `application.properties`.
+
+## Hometask #1 (Data Access Object)
+
 
 ### Application description
 
-There is a [data class](src/com/kozel/bookstore/Book.java) `Book` used in application, which contains following fields:
+There is a *data class* [Book](src/com/kozel/bookstore/data/entity/Book.java) used in application, which contains following fields:
 
 - (required) *Long* field `id`;
 - (required) *String* field `name`;
@@ -20,7 +23,7 @@ There is a [data class](src/com/kozel/bookstore/Book.java) `Book` used in applic
 - (required) *Integer* field `published_year`;
 - *BigDecimal* field `price`.
 
-There is also an [interface](src/com/kozel/bookstore/BookDao.java) `BookDao` that interacts with the database and includes CRUD and some other methods:
+There is also an *interface* [BookDao](src/com/kozel/bookstore/data/dao/BookDao.java) that interacts with the database and includes CRUD and some other methods:
 
 - `Long addBook(Book book)` that adds a book to a database;
 - `Book getById(Long id)` that finds a book by its *id* in a database;
@@ -33,6 +36,16 @@ There is also an [interface](src/com/kozel/bookstore/BookDao.java) `BookDao` tha
 - `void createRS(Book book)` that adds a book to a database using ***ResultSet*** methods;
 - `void printTableInfo()` that displays information of a database table ***books***;
 
-[Class](src/com/kozel/bookstore/BookDaoImpl.java) `BookDaoImpl` implements interface `BookDao` and carries out the methods described above.
+*Class* [BookDaoImpl](src/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java) implements interface `BookDao` and carries out the methods described above.
 
-[Class](src/com/kozel/bookstore/Main.java) `Main` releases the logic of user interaction via command line, where user can input some commands `(ADD, GET, DELETE, EXIT)` for working with data about books.
+*Class* [Main](src/com/kozel/bookstore/Main.java) releases the logic of user interaction via command line, where user can input some commands `(ADD, GET, DELETE, EXIT)` for working with data about books.
+
+## Hometask #2 (Service)
+
+There is a *Data Transfer Object* [BookDto](src/com/kozel/bookstore/service/dto/BookDto.java) Having a similar structure to `Book` data class and another *DTO* [BookDtoShowing](src/com/kozel/bookstore/service/dto/BookDtoShowing.java) providing an abbreviated representation of a `Book` object for display to the user.
+
+Also, there is an *interface* [BookService](src/com/kozel/bookstore/service/BookService.java) implementing basic CRUD operations and its implementation [BookServiceImpl](src/com/kozel/bookstore/service/impl/BookServiceImpl.java).
+
+Interface [DataSource](src/com/kozel/bookstore/data/connection/DataSource.java) has a method `getConnection()`, which is implemented by two classes: [DataSourceLocalImpl](src/com/kozel/bookstore/data/connection/impl/DataSourceLocalImpl.java) and [DataSourceRemoteImpl](src/com/kozel/bookstore/data/connection/impl/DataSourceRemoteImpl.java). The first one enables connection to the local database hosted on the device, while the second one creates a connection to a remote database server (in this project - `tembo.io`). 
+
+Connection parameters are read from the file [application.properties](resources/application.properties) (contains both parameters for the local and remote database) through the methods `getPropertiesLocal()` and `getPropertiesRemote()` of the [ConnectionProperties](src/com/kozel/bookstore/data/connection/ConnectionProperties.java) class.

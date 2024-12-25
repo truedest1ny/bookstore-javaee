@@ -1,4 +1,4 @@
-package com.kozel.bookstore;
+package com.kozel.bookstore.data.entity;
 
 import java.math.BigDecimal;
 import java.util.Objects;
@@ -14,7 +14,9 @@ public class Book {
 
     public enum Cover
     {
-        SOFT, HARD, SPECIAL
+        SOFT,
+        HARD,
+        SPECIAL,
     }
 
     public Long getId() {
@@ -87,14 +89,13 @@ public class Book {
 
     @Override
     public String toString() {
-        return "Book {" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", isbn='" + isbn + '\'' +
-                ", cover=" + cover +
-                ", author='" + author + '\'' +
-                ", publishedYear=" + publishedYear +
-                ", price=" + price +
-                '}' + "\n";
+        return "Book " + id +
+                ": name= " + name +
+                ", isbn= " + isbn +
+                ", cover = " + cover +
+                ", author = " + author +
+                ", publishedYear = " + publishedYear +
+                ", price = " + price +
+                "\n";
     }
 }

@@ -4,11 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Implemented DAO for database access&#10;&#10;1. Added library &quot;postgresql&quot;&#10;2. Added interface BookDao and class BookDaoImpl implements this interface">
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/commons_lang3_3_17_0.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bookstore_kozel.iml" beforeDir="false" afterPath="$PROJECT_DIR$/bookstore_kozel.iml" afterDir="false" />
+    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Removed unnecessary commands and symbols in the code">
+      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/connection/impl/DataSourceRemoteImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Database/data.sql" beforeDir="false" afterPath="$PROJECT_DIR$/Database/data.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/resources/application.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/connection/ConnectionProperties.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/connection/ConnectionProperties.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,7 +28,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="master" />
+        <entry key="$PROJECT_DIR$" value="module1_dao" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -45,19 +47,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "module1__dao",
-    "last_opened_file_path": "D:/Java - профессиональный уровень/Project/bookstore_kozel/commons-lang3-3.17.0.jar",
-    "project.structure.last.edited": "Libraries",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.editor"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;module2__service&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Java - профессиональный уровень/Project/bookstore_kozel/commons-lang3-3.17.0.jar&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.editor&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;ChangesTree.GroupingKeys&quot;: [
+    ]
   }
-}]]></component>
+}</component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -99,7 +105,87 @@
       <option name="project" value="LOCAL" />
       <updated>1734458597153</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Implemented the user interface to work with data via command line&#10;&#10;1. Added library &quot;commons-lang3&quot;&#10;2. Added in class Main methods for data manipulation via console">
+      <option name="closed" value="true" />
+      <created>1734459167757</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1734459167757</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Updated README.md">
+      <option name="closed" value="true" />
+      <created>1734459192757</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1734459192757</updated>
+    </task>
+    <task id="LOCAL-00007" summary="All classes are packaged based on their function">
+      <option name="closed" value="true" />
+      <created>1734606488113</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1734606488113</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Updated README.md&#10;&#10;Fixed references to classes and interfaces">
+      <option name="closed" value="true" />
+      <created>1734809143103</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1734809143103</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Added a class that implements a connection to the database&#10;&#10;1. Added interface DataSource and its implementation DataSourceImpl&#10;2. Injected BookDao's dependence on DataSource">
+      <option name="closed" value="true" />
+      <created>1734812346786</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1734812346786</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Added an interface ConsoleInteractor and class ConsoleInteractorImpl&#10;&#10;The logic of console interaction with the user is moved to a class ConsoleInteractorImpl">
+      <option name="closed" value="true" />
+      <created>1734814314908</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1734814314908</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Added the ability to get DB connection parameters from a file (.properties)">
+      <option name="closed" value="true" />
+      <created>1734977133553</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1734977133553</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Added Application Service Layer&#10;&#10;1.ConsoleInteractor with its implementation moved to service package;&#10;2.Added some Data Transfer Objects (BookDto and BookDtoShowing);&#10;3.Added DataMapper and its implementation, which converts objects of different types used in the application;&#10;4.Added BookService and its implementation;&#10;5.ConsoleInteractor now works with BookService instead of BookDao.">
+      <option name="closed" value="true" />
+      <created>1735041403202</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1735041403202</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Enum used in DTO and entity is placed in a separate table in the database&#10;&#10;1.Removed methods updateRS, createRS, printTableInfo;&#10;2.Reworked database queries with the introduction of data from two tables;&#10;3.The data and database schema are in separate .sql files;&#10;4.Corrected enum view in classes that use it.">
+      <option name="closed" value="true" />
+      <created>1735059109090</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1735059109090</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Removed unnecessary commands and symbols in the code">
+      <option name="closed" value="true" />
+      <created>1735059411051</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1735059411051</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -107,7 +193,19 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="module2_service" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
@@ -118,6 +216,16 @@
     <MESSAGE value="Added Data class&#10; &#10; 1. Added class Book&#10; 2. All classes moved to package" />
     <MESSAGE value="Added script for database table" />
     <MESSAGE value="Implemented DAO for database access&#10;&#10;1. Added library &quot;postgresql&quot;&#10;2. Added interface BookDao and class BookDaoImpl implements this interface" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implemented DAO for database access&#10;&#10;1. Added library &quot;postgresql&quot;&#10;2. Added interface BookDao and class BookDaoImpl implements this interface" />
+    <MESSAGE value="Implemented the user interface to work with data via command line&#10;&#10;1. Added library &quot;commons-lang3&quot;&#10;2. Added in class Main methods for data manipulation via console" />
+    <MESSAGE value="Updated README.md" />
+    <MESSAGE value="All classes are packaged based on their function" />
+    <MESSAGE value="Updated README.md&#10;&#10;Fixed references to classes and interfaces" />
+    <MESSAGE value="Added a class that implements a connection to the database&#10;&#10;1. Added interface DataSource and its implementation DataSourceImpl&#10;2. Injected BookDao's dependence on DataSource" />
+    <MESSAGE value="Added an interface ConsoleInteractor and class ConsoleInteractorImpl&#10;&#10;The logic of console interaction with the user is moved to a class ConsoleInteractorImpl" />
+    <MESSAGE value="Added the ability to get DB connection parameters from a file (.properties)" />
+    <MESSAGE value="Added Application Service Layer&#10;&#10;1.ConsoleInteractor with its implementation moved to service package;&#10;2.Added some Data Transfer Objects (BookDto and BookDtoShowing);&#10;3.Added DataMapper and its implementation, which converts objects of different types used in the application;&#10;4.Added BookService and its implementation;&#10;5.ConsoleInteractor now works with BookService instead of BookDao." />
+    <MESSAGE value="Enum used in DTO and entity is placed in a separate table in the database&#10;&#10;1.Removed methods updateRS, createRS, printTableInfo;&#10;2.Reworked database queries with the introduction of data from two tables;&#10;3.The data and database schema are in separate .sql files;&#10;4.Corrected enum view in classes that use it." />
+    <MESSAGE value="Removed unnecessary commands and symbols in the code" />
+    <option name="LAST_COMMIT_MESSAGE" value="Removed unnecessary commands and symbols in the code" />
   </component>
 </project>
