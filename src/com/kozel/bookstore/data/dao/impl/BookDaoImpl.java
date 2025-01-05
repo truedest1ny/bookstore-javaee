@@ -54,7 +54,7 @@ public class BookDaoImpl implements BookDao {
     }
 
     @Override
-    public Long addBook(Book book) {
+    public Long save(Book book) {
         try (Connection connection = dataSource.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(ADD_BOOK_SQL);
 
@@ -86,7 +86,7 @@ public class BookDaoImpl implements BookDao {
     }
 
     @Override
-    public List<Book> getAll() {
+    public List<Book> findAll() {
 
         List<Book> books = new ArrayList<>();
 
@@ -112,7 +112,7 @@ public class BookDaoImpl implements BookDao {
 
 
     @Override
-    public Book getById(Long id) {
+    public Book findById(Long id) {
         try (Connection connection = dataSource.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(GET_BY_ID_SQL);
             statement.setLong(1, id);
@@ -128,7 +128,7 @@ public class BookDaoImpl implements BookDao {
     }
 
     @Override
-    public Book getByIsbn(String isbn) {
+    public Book findByIsbn(String isbn) {
         try (Connection connection = dataSource.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(GET_BY_ISBN_SQL);
             statement.setString(1, isbn);
@@ -207,7 +207,7 @@ public class BookDaoImpl implements BookDao {
     }
 
     @Override
-    public long countAll() {
+    public Long countAll() {
         try (Connection connection = dataSource.getConnection()) {
             Statement statement = connection.createStatement();
 
@@ -218,7 +218,7 @@ public class BookDaoImpl implements BookDao {
                return resultSet.getLong(1);
             }
 
-            return 0;
+            return 0L;
 
         } catch (SQLException exception){
             throw new RuntimeException(exception);

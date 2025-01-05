@@ -4,13 +4,21 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Removed unnecessary commands and symbols in the code">
-      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/connection/impl/DataSourceRemoteImpl.java" afterDir="false" />
+    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Added entity User and DTOs UserDto, UserLoginDto, UserCreateDto">
+      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/CrudDao.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/UserDao.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/impl/UserDaoImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Database/data.sql" beforeDir="false" afterPath="$PROJECT_DIR$/Database/data.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Database/schema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/Database/schema.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/connection/ConnectionProperties.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/connection/ConnectionProperties.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/BookDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/BookDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/entity/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/UserCreateDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/UserCreateDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/UserDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/UserDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/UserLoginDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/UserLoginDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/impl/BookServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/impl/BookServiceImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,15 +28,15 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="module1_dao" />
+        <entry key="$PROJECT_DIR$" value="module2_service" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -52,7 +60,7 @@
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;module2__service&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;module3__user&quot;,
     &quot;last_opened_file_path&quot;: &quot;D:/Java - профессиональный уровень/Project/bookstore_kozel/commons-lang3-3.17.0.jar&quot;,
     &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
@@ -185,7 +193,39 @@
       <option name="project" value="LOCAL" />
       <updated>1735059411051</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="Added remote connection to the database (tembo.io)&#10;&#10;1. Remote connection parameters are set in a .properties file;&#10;2. Added new implementation of DataSource interface (DataSourceRemoteImpl);&#10;3. Added a method getPropertiesRemote in a class ConnectionProperties for implementing remote database connection parameters;&#10;4. Class DataSource and scheme.sql were renamed;&#10;5. Some Corrections in the file data.sql.">
+      <option name="closed" value="true" />
+      <created>1735067007710</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1735067007710</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Updated README.md&#10;&#10;Added information about the second block of homework">
+      <option name="closed" value="true" />
+      <created>1735159160907</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1735159160907</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Added tables &quot;users&quot; and &quot;roles&quot; in a database">
+      <option name="closed" value="true" />
+      <created>1735234802833</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1735234802833</updated>
+    </task>
+    <task id="LOCAL-00018" summary="Added entity User and DTOs UserDto, UserLoginDto, UserCreateDto">
+      <option name="closed" value="true" />
+      <created>1735238369247</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1735238369247</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -199,7 +239,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="module2_service" />
+                        <option value="module3_user" />
                       </list>
                     </value>
                   </entry>
@@ -226,6 +266,10 @@
     <MESSAGE value="Added Application Service Layer&#10;&#10;1.ConsoleInteractor with its implementation moved to service package;&#10;2.Added some Data Transfer Objects (BookDto and BookDtoShowing);&#10;3.Added DataMapper and its implementation, which converts objects of different types used in the application;&#10;4.Added BookService and its implementation;&#10;5.ConsoleInteractor now works with BookService instead of BookDao." />
     <MESSAGE value="Enum used in DTO and entity is placed in a separate table in the database&#10;&#10;1.Removed methods updateRS, createRS, printTableInfo;&#10;2.Reworked database queries with the introduction of data from two tables;&#10;3.The data and database schema are in separate .sql files;&#10;4.Corrected enum view in classes that use it." />
     <MESSAGE value="Removed unnecessary commands and symbols in the code" />
-    <option name="LAST_COMMIT_MESSAGE" value="Removed unnecessary commands and symbols in the code" />
+    <MESSAGE value="Added remote connection to the database (tembo.io)&#10;&#10;1. Remote connection parameters are set in a .properties file;&#10;2. Added new implementation of DataSource interface (DataSourceRemoteImpl);&#10;3. Added a method getPropertiesRemote in a class ConnectionProperties for implementing remote database connection parameters;&#10;4. Class DataSource and scheme.sql were renamed;&#10;5. Some Corrections in the file data.sql." />
+    <MESSAGE value="Updated README.md&#10;&#10;Added information about the second block of homework" />
+    <MESSAGE value="Added tables &quot;users&quot; and &quot;roles&quot; in a database" />
+    <MESSAGE value="Added entity User and DTOs UserDto, UserLoginDto, UserCreateDto" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added entity User and DTOs UserDto, UserLoginDto, UserCreateDto" />
   </component>
 </project>

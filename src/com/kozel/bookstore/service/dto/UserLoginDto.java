@@ -4,8 +4,8 @@ import java.util.Objects;
 
 public class UserLoginDto {
 
-    public String login;
-    public String password;
+    private String login;
+    private String password;
 
     public String getLogin() {
         return login;

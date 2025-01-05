@@ -4,18 +4,9 @@ import com.kozel.bookstore.data.entity.Book;
 
 import java.util.List;
 
-public interface BookDao {
+public interface BookDao extends CrudDao<Long, Book>{
 
-    Long addBook(Book book);
-    Book getById(Long id);
-    List<Book> getAll();
-    Book getByIsbn(String isbn);
+    Book findByIsbn(String isbn);
     List<Book> findByAuthor(String author);
-    Book update(Book book);
-    boolean deleteById (Long id);
-    long countAll();
-
-
-
-
+    Long countAll();
 }

@@ -4,12 +4,13 @@ import java.util.Objects;
 
 public class User {
 
-    public Long id;
-    public String fullName;
-    public String email;
-    public String login;
-    public String password;
-    public Role role;
+    private Long id;
+    private String firstName;
+    private String lastName;
+    private String email;
+    private String login;
+    private String password;
+    private Role role;
 
     public enum Role {
         SUPER_ADMIN,
@@ -26,12 +27,20 @@ public class User {
         this.id = id;
     }
 
-    public String getFullName() {
-        return fullName;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 
     public String getEmail() {
@@ -70,22 +79,22 @@ public class User {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof User user)) return false;
-        return Objects.equals(getId(), user.getId()) && Objects.equals(getFullName(), user.getFullName()) && Objects.equals(getEmail(), user.getEmail()) && Objects.equals(getLogin(), user.getLogin()) && Objects.equals(getPassword(), user.getPassword()) && getRole() == user.getRole();
+        return Objects.equals(getId(), user.getId()) && Objects.equals(getFirstName(), user.getFirstName()) && Objects.equals(getLastName(), user.getLastName()) && Objects.equals(getEmail(), user.getEmail()) && Objects.equals(getLogin(), user.getLogin()) && Objects.equals(getPassword(), user.getPassword()) && getRole() == user.getRole();
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getId(), getFullName(), getEmail(), getLogin(), getPassword(), getRole());
+        return Objects.hash(getId(), getFirstName(), getLastName(), getEmail(), getLogin(), getPassword(), getRole());
     }
 
     @Override
     public String toString() {
         return "User " + id +
-                ", Full name = " + fullName +
-                ", email = " + email +
-                ", login = " + login +
-                ", password = " + password +
-                ", role = " + role +
-                ";";
+                ": First name = " + firstName +
+                ", Last name = " + lastName +
+                ", Email = " + email +
+                ", Login = " + login +
+                ", Password = " + password +
+                ", Role = " + role + "\n";
     }
 }

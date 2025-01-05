@@ -23,7 +23,7 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public List<BookDto> getAll() {
-        return bookDao.getAll()
+        return bookDao.findAll()
                 .stream()
                 .map(dataMapper::toDto)
                 .toList();
@@ -31,7 +31,7 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public List<BookDtoShowing> getBooksDtoShort() {
-        return bookDao.getAll()
+        return bookDao.findAll()
                 .stream()
                 .map(dataMapper::toDtoShorted)
                 .toList();
@@ -39,7 +39,7 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public BookDto getById(Long id) {
-        Book book = bookDao.getById(id);
+        Book book = bookDao.findById(id);
         if (book == null)
         {
             throw new RuntimeException("Cannot find book by id " + id);
@@ -50,7 +50,7 @@ public class BookServiceImpl implements BookService {
     @Override
     public Long create(BookDto bookDto) {
         Book entity = dataMapper.toEntity(bookDto);
-        return bookDao.addBook(entity);
+        return bookDao.save(entity);
     }
 
     @Override

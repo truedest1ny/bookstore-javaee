@@ -4,9 +4,9 @@ import java.util.Objects;
 
 public class UserCreateDto {
 
-    public String email;
-    public String login;
-    public String password;
+    private String email;
+    private String login;
+    private String password;
 
     public String getEmail() {
         return email;
