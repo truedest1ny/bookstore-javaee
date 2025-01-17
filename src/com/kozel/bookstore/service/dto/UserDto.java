@@ -12,7 +12,7 @@ public class UserDto {
     private String email;
     private String login;
     private String password;
-    private User.Role role;
+    private Role role;
 
     public enum Role {
         SUPER_ADMIN,
@@ -69,11 +69,11 @@ public class UserDto {
         this.password = password;
     }
 
-    public User.Role getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(User.Role role) {
+    public void setRole(Role role) {
         this.role = role;
     }
 
@@ -97,6 +97,6 @@ public class UserDto {
                 ", Email = " + email +
                 ", Login = " + login +
                 ", Password = " + password +
-                ", Role = " + role;
+                ", Role = " + role + "\n";
     }
 }

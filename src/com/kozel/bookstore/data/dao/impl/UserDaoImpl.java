@@ -2,7 +2,6 @@ package com.kozel.bookstore.data.dao.impl;
 
 import com.kozel.bookstore.data.connection.DataSource;
 import com.kozel.bookstore.data.dao.UserDao;
-import com.kozel.bookstore.data.entity.Book;
 import com.kozel.bookstore.data.entity.User;
 
 import java.sql.*;
@@ -27,6 +26,11 @@ public class UserDaoImpl implements UserDao {
     private static final String GET_BY_EMAIL_SQL =
             "SELECT us.id, us.first_name, us.last_name, us.email, us.login, us.password, rl.enum_value FROM users us" +
                     " JOIN roles rl ON us.role_id = rl.id WHERE us.email = ?";
+
+    private static final String GET_BY_LOGIN_SQL =
+            "SELECT us.id, us.first_name, us.last_name, us.email, us.login, us.password, rl.enum_value FROM users us" +
+                    " JOIN roles rl ON us.role_id = rl.id WHERE us.login = ?";
+
     private static final String GET_BY_LAST_NAME_SQL =
             "SELECT us.id, us.first_name, us.last_name, us.email, us.login, us.password, rl.enum_value FROM users us" +
                     " JOIN roles rl ON us.role_id = rl.id WHERE us.last_name = ?";
@@ -169,6 +173,22 @@ public class UserDaoImpl implements UserDao {
         try (Connection connection = dataSource.getConnection()) {
             PreparedStatement statement = connection.prepareStatement(GET_BY_EMAIL_SQL);
             statement.setString(1, email);
+            ResultSet resultSet = statement.executeQuery();
+            if (resultSet.next())
+            {
+                return process(resultSet);
+            }
+            return null;
+        } catch (SQLException exception){
+            throw new RuntimeException(exception);
+        }
+    }
+
+    @Override
+    public User findByLogin(String login) {
+        try (Connection connection = dataSource.getConnection()) {
+            PreparedStatement statement = connection.prepareStatement(GET_BY_LOGIN_SQL);
+            statement.setString(1, login);
             ResultSet resultSet = statement.executeQuery();
             if (resultSet.next())
             {

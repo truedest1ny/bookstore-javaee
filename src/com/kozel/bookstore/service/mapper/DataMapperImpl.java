@@ -1,10 +1,56 @@
 package com.kozel.bookstore.service.mapper;
 
 import com.kozel.bookstore.data.entity.Book;
-import com.kozel.bookstore.service.dto.BookDto;
-import com.kozel.bookstore.service.dto.BookDtoShowing;
+import com.kozel.bookstore.data.entity.User;
+import com.kozel.bookstore.service.dto.*;
 
 public class DataMapperImpl implements DataMapper {
+    @Override
+    public UserDto toDto(User entity) {
+       UserDto userDto = new UserDto();
+
+        userDto.setId(entity.getId());
+        userDto.setFirstName(entity.getFirstName());
+        userDto.setLastName(entity.getLastName());
+        userDto.setEmail(entity.getEmail());
+        userDto.setLogin(entity.getLogin());
+        userDto.setPassword(entity.getPassword());
+        userDto.setRole(UserDto.Role.valueOf(entity.getRole().toString()));
+
+        return userDto;
+    }
+
+    @Override
+    public User toEntity(UserDto userDto) {
+
+       User user = new User();
+
+        user.setId(userDto.getId());
+        user.setFirstName(userDto.getFirstName());
+        user.setLastName(userDto.getLastName());
+        user.setEmail(userDto.getEmail());
+        user.setLogin(userDto.getLogin());
+        user.setPassword(userDto.getPassword());
+        user.setRole(User.Role.valueOf(userDto.getRole().toString()));
+
+        return user;
+
+    }
+
+    @Override
+    public User toEntity(UserCreateDto userCreateDto) {
+
+        User user = new User();
+
+        user.setEmail(userCreateDto.getEmail());
+        user.setLogin(userCreateDto.getLogin());
+        user.setPassword(userCreateDto.getPassword());
+
+        return user;
+    }
+
+
+
     @Override
     public BookDto toDto(Book entity) {
         BookDto bookDto = new BookDto();
@@ -29,6 +75,19 @@ public class DataMapperImpl implements DataMapper {
         book.setPublishedYear(bookDto.getPublishedYear());
         book.setPrice(bookDto.getPrice());
         return book;
+    }
+
+    @Override
+    public UserDtoShowing toDtoShorted(User entity) {
+
+        UserDtoShowing userDtoShowing = new UserDtoShowing();
+
+        userDtoShowing.setId(entity.getId());
+        userDtoShowing.setEmail(entity.getEmail());
+        userDtoShowing.setLogin(entity.getLogin());
+        userDtoShowing.setRole(UserDtoShowing.Role.valueOf(entity.getRole().toString()));
+
+        return userDtoShowing;
     }
 
     @Override
