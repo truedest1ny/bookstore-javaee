@@ -7,11 +7,18 @@ import org.apache.commons.lang3.EnumUtils;
 
 import java.util.Scanner;
 
-public class ConsoleInteractorImpl implements ConsoleInteractor {
+public class BookConsoleInteractorImpl implements ConsoleInteractor {
+
+    private final BookService service;
+
+    public BookConsoleInteractorImpl(BookService service) {
+        this.service = service;
+    }
+
     @Override
-    public void initialization(BookService bookService) {
+    public void initialization() {
         printCommands();
-        commandHandler(bookService);
+        commandHandler();
     }
 
     @Override
@@ -24,67 +31,73 @@ public class ConsoleInteractorImpl implements ConsoleInteractor {
     }
 
     @Override
-    public void commandHandler(BookService bookService) {
-
-        Scanner scanner = new Scanner(System.in);
+    public void commandHandler() {
 
         while (true) {
-            System.out.println("Enter a command:");
+
+            Scanner scanner = new Scanner(System.in);
+
+            System.out.println("\nEnter a command:");
             String[] str = scanner.nextLine().trim().toUpperCase().split(" ");
 
 
             if (EnumUtils.isValidEnum(ConsoleInteractor.commands.class, str[0])) {
                 switch (ConsoleInteractor.commands.valueOf(str[0])) {
                     case ALL: {
-                        commandAll(bookService);
+                        commandAll();
                         break;
                     }
                     case GET: {
-                        commandGet(bookService, str);
+                        commandGet(str);
                         break;
                     }
                     case DELETE: {
-                        commandDelete(bookService, str);
+                        commandDelete(str);
                         break;
                     }
                     case EXIT: {
                         System.exit(0);
-                        break;
                     }
                 }
-            }
-            else
-            {
+            } else {
                 System.out.println("Please enter a valid command");
             }
         }
+
     }
 
     @Override
-    public void commandAll(BookService bookService) {
-            System.out.println(bookService.getBooksDtoShort());
+    public void commandAll() {
+            System.out.println(service.getBooksDtoShort());
         }
 
     @Override
-    public void commandGet(BookService bookService, String[] str) {
+    public boolean commandGet(String[] str) {
+
         try {
-            BookDto bookDto = bookService.getById(Long.decode(str[1]));
-            if (bookDto != null) {
-                System.out.println(bookDto);
-            } else {
-                System.out.println("There is no book with such id");
-            }
+            BookDto bookDto = service.getById(Long.decode(str[1]));
+            System.out.println(bookDto);
+            return true;
         } catch (NumberFormatException exception) {
             System.out.println("Inputted invalid value!");
+        } catch (RuntimeException ex){
+            System.out.println(ex.getMessage());
         }
+        return false;
     }
 
     @Override
-    public void commandDelete(BookService bookService, String[] str) {
+    public boolean commandDelete(String[] str) {
+
         try {
-            bookService.delete(Long.decode(str[1]));
+            service.delete(Long.decode(str[1]));
+            return true;
+
         } catch (NumberFormatException exception) {
             System.out.println("Inputted invalid value!");
+        } catch (RuntimeException ex){
+            System.out.println(ex.getMessage());
         }
+        return false;
     }
 }

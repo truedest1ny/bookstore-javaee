@@ -4,22 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Added DAO for entity User&#10;&#10;1. Column &quot;full_name&quot; in the table &quot;users&quot; was divided into &quot;first_name&quot; and &quot;last_name&quot;;&#10;2. Added an interface with generics CrudDao which the BookDao and UserDao interfaces extend;&#10;3.An implementation of the UserDao interface has been created with a description of the main methods.">
-      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/UserService.java" afterDir="false" />
+    <list default="true" id="75fb648c-9ff8-469b-837e-8b07eed1dc00" name="Changes" comment="Added Service for User&#10;&#10;1. Added classes UserService and UserServiceImpl;&#10;2. Added DTO class UserDtoShowing for getting shorted information of users;&#10;3. Added some methods to work with different DTOs in DataMapper and its implementation;&#10;4. Some changes in UserDao, UserDto schema.sql.">
       <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/SwitchOption.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/UserConsoleInteractorImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/UserDtoShowing.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/impl/UserServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Database/schema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/Database/schema.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/impl/UserDaoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/data/dao/impl/UserDaoImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/ConsoleInteractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/ConsoleInteractor.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/ConsoleInteractorImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/consoleInteracor/BookConsoleInteractorImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/UserDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/dto/UserDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/mapper/DataMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/mapper/DataMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/kozel/bookstore/service/mapper/DataMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/kozel/bookstore/service/mapper/DataMapperImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -234,7 +225,15 @@
       <option name="project" value="LOCAL" />
       <updated>1736066757851</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="Added Service for User&#10;&#10;1. Added classes UserService and UserServiceImpl;&#10;2. Added DTO class UserDtoShowing for getting shorted information of users;&#10;3. Added some methods to work with different DTOs in DataMapper and its implementation;&#10;4. Some changes in UserDao, UserDto schema.sql.">
+      <option name="closed" value="true" />
+      <created>1737130082800</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1737130082800</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -280,6 +279,7 @@
     <MESSAGE value="Added tables &quot;users&quot; and &quot;roles&quot; in a database" />
     <MESSAGE value="Added entity User and DTOs UserDto, UserLoginDto, UserCreateDto" />
     <MESSAGE value="Added DAO for entity User&#10;&#10;1. Column &quot;full_name&quot; in the table &quot;users&quot; was divided into &quot;first_name&quot; and &quot;last_name&quot;;&#10;2. Added an interface with generics CrudDao which the BookDao and UserDao interfaces extend;&#10;3.An implementation of the UserDao interface has been created with a description of the main methods." />
-    <option name="LAST_COMMIT_MESSAGE" value="Added DAO for entity User&#10;&#10;1. Column &quot;full_name&quot; in the table &quot;users&quot; was divided into &quot;first_name&quot; and &quot;last_name&quot;;&#10;2. Added an interface with generics CrudDao which the BookDao and UserDao interfaces extend;&#10;3.An implementation of the UserDao interface has been created with a description of the main methods." />
+    <MESSAGE value="Added Service for User&#10;&#10;1. Added classes UserService and UserServiceImpl;&#10;2. Added DTO class UserDtoShowing for getting shorted information of users;&#10;3. Added some methods to work with different DTOs in DataMapper and its implementation;&#10;4. Some changes in UserDao, UserDto schema.sql." />
+    <option name="LAST_COMMIT_MESSAGE" value="Added Service for User&#10;&#10;1. Added classes UserService and UserServiceImpl;&#10;2. Added DTO class UserDtoShowing for getting shorted information of users;&#10;3. Added some methods to work with different DTOs in DataMapper and its implementation;&#10;4. Some changes in UserDao, UserDto schema.sql." />
   </component>
 </project>
