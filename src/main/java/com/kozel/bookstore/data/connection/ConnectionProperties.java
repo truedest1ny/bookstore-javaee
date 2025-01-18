@@ -24,7 +24,7 @@ public class ConnectionProperties {
     public static DataSource getPropertiesRemote(String uriProperties, String userProperties, String passwordProperties)
             throws IOException {
         Properties properties = new Properties();
-        FileInputStream fileInputStream = new FileInputStream("resources/application.properties");
+        FileInputStream fileInputStream = new FileInputStream("src/main/resources/application.properties");
         properties.load(fileInputStream);
 
         return new DataSourceRemoteImpl(

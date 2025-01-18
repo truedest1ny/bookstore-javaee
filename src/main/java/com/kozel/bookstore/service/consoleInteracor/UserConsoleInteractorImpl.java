@@ -23,6 +23,8 @@ public class UserConsoleInteractorImpl implements ConsoleInteractor {
     @Override
     public void commandHandler() {
 
+        while (true) {
+
             Scanner scanner = new Scanner(System.in);
 
             System.out.println("\nEnter a command:");
@@ -50,7 +52,7 @@ public class UserConsoleInteractorImpl implements ConsoleInteractor {
             } else {
                 System.out.println("Please enter a valid command");
             }
-        commandHandler();
+        }
     }
 
     @Override
@@ -84,6 +86,8 @@ public class UserConsoleInteractorImpl implements ConsoleInteractor {
             return true;
         } catch (NumberFormatException exception) {
             System.out.println("Inputted invalid value!");
+        } catch (RuntimeException ex){
+            System.out.println(ex.getMessage());
         }
         return false;
     }
