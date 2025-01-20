@@ -1,16 +1,18 @@
-package com.kozel.bookstore.service.consoleInteracor;
+package com.kozel.bookstore.service.consoleInteracor.impl;
 
-import com.kozel.bookstore.service.UserService;
-import com.kozel.bookstore.service.dto.UserDto;
+
+import com.kozel.bookstore.service.BookService;
+import com.kozel.bookstore.service.consoleInteracor.ConsoleInteractor;
+import com.kozel.bookstore.service.dto.BookDto;
 import org.apache.commons.lang3.EnumUtils;
 
 import java.util.Scanner;
 
-public class UserConsoleInteractorImpl implements ConsoleInteractor {
+public class BookConsoleInteractorImpl implements ConsoleInteractor {
 
-    private final UserService service;
+    private final BookService service;
 
-    public UserConsoleInteractorImpl(UserService service) {
+    public BookConsoleInteractorImpl(BookService service) {
         this.service = service;
     }
 
@@ -18,6 +20,15 @@ public class UserConsoleInteractorImpl implements ConsoleInteractor {
     public void initialization() {
         printCommands();
         commandHandler();
+    }
+
+    @Override
+    public void printCommands() {
+        System.out.println("Available commands:\n" +
+                "all - get shorted information of all books\n" +
+                "get {id} - get information of book, where {id} - book id in database \n" +
+                "delete {id} - delete book from database, where {id} - book id in database\n" +
+                "exit - close program \n");
     }
 
     @Override
@@ -53,51 +64,37 @@ public class UserConsoleInteractorImpl implements ConsoleInteractor {
                 System.out.println("Please enter a valid command");
             }
         }
+
     }
 
     @Override
     public void commandAll() {
-        System.out.println(service.getUsersDtoShort());
-    }
-
-    @Override
-    public boolean commandGet(String[] str) {
-
-        try {
-
-            UserDto userDto = service.getById(Long.decode(str[1]));
-            System.out.println(userDto);
-            return true;
-
-        } catch (NumberFormatException exception) {
-            System.out.println("Inputted invalid value!");
-        } catch (RuntimeException ex) {
-            System.out.println(ex.getMessage());
+            System.out.println(service.getBooksDtoShort());
         }
-        return false;
-    }
 
     @Override
-    public boolean commandDelete(String[] str) {
-
+    public void commandGet(String[] str) {
 
         try {
-            service.disable(Long.decode(str[1]));
-            return true;
+            BookDto bookDto = service.getById(Long.decode(str[1]));
+            System.out.println(bookDto);
         } catch (NumberFormatException exception) {
             System.out.println("Inputted invalid value!");
         } catch (RuntimeException ex){
             System.out.println(ex.getMessage());
         }
-        return false;
     }
 
     @Override
-    public void printCommands() {
-        System.out.println("Available commands:\n" +
-                "all - get shorted information of all users\n" +
-                "get {id} - get information of user, where {id} - user id in database \n" +
-                "delete {id} - delete user from database, where {id} - user id in database\n" +
-                "exit - close program \n");
+    public void commandDelete(String[] str) {
+
+        try {
+            service.delete(Long.decode(str[1]));
+
+        } catch (NumberFormatException exception) {
+            System.out.println("Inputted invalid value!");
+        } catch (RuntimeException ex){
+            System.out.println(ex.getMessage());
+        }
     }
 }

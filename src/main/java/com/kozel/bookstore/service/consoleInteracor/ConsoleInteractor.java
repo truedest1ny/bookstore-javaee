@@ -1,6 +1,5 @@
 package com.kozel.bookstore.service.consoleInteracor;
 
-import com.kozel.bookstore.service.BookService;
 
 public interface ConsoleInteractor{
     enum commands {
@@ -10,7 +9,7 @@ public interface ConsoleInteractor{
     void initialization();
     void commandHandler();
     void commandAll();
-    boolean commandGet (String[] str);
-    boolean commandDelete(String[] str);
+    void commandGet (String[] str);
+    void commandDelete(String[] str);
     void printCommands();
 }

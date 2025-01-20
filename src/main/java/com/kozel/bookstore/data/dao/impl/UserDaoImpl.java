@@ -222,7 +222,7 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
-    public Long countAll() {
+    public long countAll() {
         try (Connection connection = dataSource.getConnection()) {
             Statement statement = connection.createStatement();
 

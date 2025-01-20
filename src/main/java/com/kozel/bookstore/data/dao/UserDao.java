@@ -8,5 +8,5 @@ public interface UserDao extends CrudDao<Long, User>{
     User findByEmail(String email);
     List<User> findByLastName(String lastName);
     User findByLogin (String login);
-    Long countAll();
+    long countAll();
 }
