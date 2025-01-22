@@ -3,12 +3,16 @@ package com.kozel.bookstore.data.dao.impl;
 import com.kozel.bookstore.data.connection.DataSource;
 import com.kozel.bookstore.data.dao.UserDao;
 import com.kozel.bookstore.data.entity.User;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class UserDaoImpl implements UserDao {
+
+    private static final Logger log = LogManager.getLogger(UserDaoImpl.class);
     private static final String ADD_USER_SQL =
             "INSERT INTO users (first_name, last_name, email, login, password, role_id) " +
                     "VALUES (?, ?, ?, ?, ?, (SELECT id FROM roles WHERE enum_value = ?))";
@@ -71,10 +75,13 @@ public class UserDaoImpl implements UserDao {
 
             statement.executeUpdate();
 
+            log.debug("Query to database completed");
+
             statement = connection.prepareStatement(GET_ID_ADD_SQL);
 
             statement.setString(1, user.getLogin());
             ResultSet resultSet = statement.executeQuery();
+
 
             if (resultSet.next()) {
                 user.setId(resultSet.getLong("id"));
@@ -93,6 +100,9 @@ public class UserDaoImpl implements UserDao {
             PreparedStatement statement = connection.prepareStatement(GET_BY_ID_SQL);
             statement.setLong(1, id);
             ResultSet resultSet = statement.executeQuery();
+
+            log.debug("Query to database completed");
+
             if (resultSet.next())
             {
                 return process(resultSet);
@@ -111,8 +121,9 @@ public class UserDaoImpl implements UserDao {
         try (Connection connection = dataSource.getConnection()) {
             Statement statement = connection.createStatement();
 
-
             ResultSet resultSet = statement.executeQuery(GET_ALL_SQL);
+
+            log.debug("Query to database completed");
 
             while (resultSet.next())
             {
@@ -142,6 +153,8 @@ public class UserDaoImpl implements UserDao {
             statement.setString(6, object.getRole().toString());
             statement.setLong(7, object.getId());
 
+            log.debug("Query to database completed");
+
             if (statement.executeUpdate() > 0)
             {
                 return object;
@@ -161,6 +174,8 @@ public class UserDaoImpl implements UserDao {
 
             statement.setLong(1, id);
 
+            log.debug("Query to database completed");
+
             return (statement.executeUpdate() > 0);
 
         } catch (SQLException exception){
@@ -174,6 +189,9 @@ public class UserDaoImpl implements UserDao {
             PreparedStatement statement = connection.prepareStatement(GET_BY_EMAIL_SQL);
             statement.setString(1, email);
             ResultSet resultSet = statement.executeQuery();
+
+            log.debug("Query to database completed");
+
             if (resultSet.next())
             {
                 return process(resultSet);
@@ -190,6 +208,9 @@ public class UserDaoImpl implements UserDao {
             PreparedStatement statement = connection.prepareStatement(GET_BY_LOGIN_SQL);
             statement.setString(1, login);
             ResultSet resultSet = statement.executeQuery();
+
+            log.debug("Query to database completed");
+
             if (resultSet.next())
             {
                 return process(resultSet);
@@ -209,6 +230,8 @@ public class UserDaoImpl implements UserDao {
             statement.setString(1, lastName);
             ResultSet resultSet = statement.executeQuery();
 
+            log.debug("Query to database completed");
+
             while (resultSet.next())
             {
                 User user = process(resultSet);
@@ -227,6 +250,8 @@ public class UserDaoImpl implements UserDao {
             Statement statement = connection.createStatement();
 
             ResultSet resultSet = statement.executeQuery(COUNT_ALL_SQL);
+
+            log.debug("Query to database completed");
 
             if (resultSet.next())
             {

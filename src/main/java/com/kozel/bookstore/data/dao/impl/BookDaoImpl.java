@@ -3,12 +3,17 @@ package com.kozel.bookstore.data.dao.impl;
 import com.kozel.bookstore.data.connection.DataSource;
 import com.kozel.bookstore.data.dao.BookDao;
 import com.kozel.bookstore.data.entity.Book;
+import com.kozel.bookstore.service.impl.BookServiceImpl;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class BookDaoImpl implements BookDao {
+
+    private static final Logger log = LogManager.getLogger(BookDaoImpl.class);
 
     private static final String ADD_BOOK_SQL =
             "INSERT INTO books (name, isbn, cover_id, author, published_year, price) " +
@@ -72,6 +77,8 @@ public class BookDaoImpl implements BookDao {
                 statement.setString(1, book.getIsbn());
                 ResultSet resultSet = statement.executeQuery();
 
+                log.debug("Query to database completed");
+
                 if (resultSet.next())
                 {
                     book.setId(resultSet.getLong("id"));
@@ -96,6 +103,8 @@ public class BookDaoImpl implements BookDao {
 
             ResultSet resultSet = statement.executeQuery(GET_ALL_SQL);
 
+            log.debug("Query to database completed");
+
             while (resultSet.next())
             {
                 Book book = process(resultSet);
@@ -117,6 +126,9 @@ public class BookDaoImpl implements BookDao {
             PreparedStatement statement = connection.prepareStatement(GET_BY_ID_SQL);
             statement.setLong(1, id);
             ResultSet resultSet = statement.executeQuery();
+
+            log.debug("Query to database completed");
+
             if (resultSet.next())
             {
                 return process(resultSet);
@@ -133,6 +145,9 @@ public class BookDaoImpl implements BookDao {
             PreparedStatement statement = connection.prepareStatement(GET_BY_ISBN_SQL);
             statement.setString(1, isbn);
             ResultSet resultSet = statement.executeQuery();
+
+            log.debug("Query to database completed");
+
             if (resultSet.next())
             {
                 return process(resultSet);
@@ -153,6 +168,8 @@ public class BookDaoImpl implements BookDao {
             PreparedStatement statement = connection.prepareStatement(GET_BY_AUTHOR_SQL);
             statement.setString(1, author);
             ResultSet resultSet = statement.executeQuery();
+
+            log.debug("Query to database completed");
 
             while (resultSet.next())
             {
@@ -180,6 +197,8 @@ public class BookDaoImpl implements BookDao {
             statement.setBigDecimal(6, book.getPrice());
             statement.setLong(7, book.getId());
 
+            log.debug("Query to database completed");
+
         if (statement.executeUpdate() > 0)
         {
             return book;
@@ -199,6 +218,8 @@ public class BookDaoImpl implements BookDao {
 
             statement.setLong(1, id);
 
+            log.debug("Query to database completed");
+
             return (statement.executeUpdate() > 0);
 
         } catch (SQLException exception){
@@ -212,6 +233,8 @@ public class BookDaoImpl implements BookDao {
             Statement statement = connection.createStatement();
 
             ResultSet resultSet = statement.executeQuery(COUNT_ALL_SQL);
+
+            log.debug("Query to database completed");
 
             if (resultSet.next())
             {

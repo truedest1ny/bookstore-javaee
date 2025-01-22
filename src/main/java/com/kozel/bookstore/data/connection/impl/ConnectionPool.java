@@ -1,5 +1,8 @@
 package com.kozel.bookstore.data.connection.impl;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -10,6 +13,7 @@ import java.util.concurrent.LinkedBlockingDeque;
 class ConnectionPool {
     private final BlockingQueue<ProxyConnection> freeConnections;
     private final int poolSize;
+    private static final Logger log = LogManager.getLogger(ConnectionPool.class);
 
     ConnectionPool (String url, String user, String password, int poolSize){
         this.poolSize = poolSize;
@@ -21,11 +25,11 @@ class ConnectionPool {
             {
                 Connection connection = DriverManager.getConnection(url, user, password);
                 freeConnections.add(new ProxyConnection(connection, this));
-                //FIXME log
+                log.info("Connection created");
             }
 
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            log.error(ex.getMessage(), ex);
         }
 
 
@@ -37,7 +41,7 @@ class ConnectionPool {
         try {
             connection = freeConnections.take();
         } catch (InterruptedException ex){
-            ex.printStackTrace();
+            log.error(ex.getMessage(), ex);
         }
 
         return connection;
@@ -47,7 +51,7 @@ class ConnectionPool {
         if (connection instanceof ProxyConnection proxyConnection){
             freeConnections.add(proxyConnection);
         } else {
-            //FIXME log
+            log.warn("Returned not a proxy connection");
         }
     }
 
@@ -56,9 +60,9 @@ class ConnectionPool {
             try {
                 ProxyConnection connection = freeConnections.take();
                 connection.reallyClose();
-                //FIXME log
+                log.info("Connection closed");
             } catch (SQLException | InterruptedException ex) {
-                ex.printStackTrace();
+                log.error(ex.getMessage(), ex);
             }
 
         }

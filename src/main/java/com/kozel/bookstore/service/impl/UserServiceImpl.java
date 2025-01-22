@@ -8,10 +8,14 @@ import com.kozel.bookstore.service.dto.UserDto;
 import com.kozel.bookstore.service.dto.UserDtoShowing;
 import com.kozel.bookstore.service.dto.UserLoginDto;
 import com.kozel.bookstore.service.mapper.DataMapper;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 
 public class UserServiceImpl implements UserService {
+
+    private static final Logger log = LogManager.getLogger(UserServiceImpl.class);
     private final UserDao userDao;
     private final DataMapper dataMapper;
 
@@ -22,6 +26,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserDto> getAll() {
+
+        log.debug("Called getAll() method");
+
         return userDao.findAll()
                 .stream()
                 .map(dataMapper::toDto)
@@ -30,6 +37,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<UserDtoShowing> getUsersDtoShort() {
+
+        log.debug("Called getUsersDtoShort() method");
+
         return userDao.findAll()
                 .stream()
                 .map(dataMapper::toDtoShorted)
@@ -38,6 +48,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto getById(Long id) {
+
+        log.debug("Called getById() method");
+
         User user = userDao.findById(id);
         if (user == null)
         {
@@ -48,6 +61,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public Long create(UserCreateDto userCreateDto) {
+
+        log.debug("Called create() method");
+
         User entity = dataMapper.toEntity(userCreateDto);
         entity.setRole(User.Role.CUSTOMER);
         return userDao.save(entity);
@@ -56,6 +72,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto update(UserDto userDto) {
+
+        log.debug("Called update() method");
+
         User entity = dataMapper.toEntity(userDto);
         User savedUser = userDao.update(entity);
         return dataMapper.toDto(savedUser);
@@ -63,6 +82,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void disable(Long id) {
+
+        log.debug("Called disable() method");
+
         boolean success = userDao.deleteById(id);
         if (!success)
         {
@@ -72,6 +94,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto login(UserLoginDto userLoginDto) {
+
+        log.debug("Called login() method");
+
         User user = userDao.findByLogin(userLoginDto.getLogin());
 
         if (user == null){

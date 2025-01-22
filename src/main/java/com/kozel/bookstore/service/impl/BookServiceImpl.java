@@ -6,6 +6,8 @@ import com.kozel.bookstore.service.BookService;
 import com.kozel.bookstore.service.dto.BookDto;
 import com.kozel.bookstore.service.dto.BookDtoShowing;
 import com.kozel.bookstore.service.mapper.DataMapper;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -13,6 +15,7 @@ import java.util.List;
 
 public class BookServiceImpl implements BookService {
 
+    private static final Logger log = LogManager.getLogger(BookServiceImpl.class);
     private final BookDao bookDao;
     private final DataMapper dataMapper;
 
@@ -23,6 +26,9 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public List<BookDto> getAll() {
+
+        log.debug("Called getAll() method");
+
         return bookDao.findAll()
                 .stream()
                 .map(dataMapper::toDto)
@@ -31,6 +37,9 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public List<BookDtoShowing> getBooksDtoShort() {
+
+        log.debug("Called getBooksDtoShort() method");
+
         return bookDao.findAll()
                 .stream()
                 .map(dataMapper::toDtoShorted)
@@ -39,6 +48,9 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public BookDto getById(Long id) {
+
+        log.debug("Called getById() method");
+
         Book book = bookDao.findById(id);
         if (book == null)
         {
@@ -49,12 +61,18 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public Long create(BookDto bookDto) {
+
+        log.debug("Called create() method");
+
         Book entity = dataMapper.toEntity(bookDto);
         return bookDao.save(entity);
     }
 
     @Override
     public BookDto update(BookDto bookDto) {
+
+        log.debug("Called update() method");
+
         Book entity = dataMapper.toEntity(bookDto);
         Book savedBook = bookDao.update(entity);
         return dataMapper.toDto(savedBook);
@@ -62,6 +80,9 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public void delete(Long id) {
+
+        log.debug("Called delete() method");
+
         boolean success = bookDao.deleteById(id);
         if (!success)
         {
@@ -71,6 +92,8 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public BigDecimal getSumPriceByAuthor(String author) {
+
+        log.debug("Called getSumPriceByAuthor() method");
 
         BigDecimal SumPrice = BigDecimal.valueOf(0);
         List<BookDto> bookDtos = bookDao.findByAuthor(author)

@@ -5,10 +5,14 @@ import com.kozel.bookstore.service.BookService;
 import com.kozel.bookstore.service.consoleInteracor.ConsoleInteractor;
 import com.kozel.bookstore.service.dto.BookDto;
 import org.apache.commons.lang3.EnumUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.Scanner;
 
 public class BookConsoleInteractorImpl implements ConsoleInteractor {
+
+    private static final Logger log = LogManager.getLogger(BookConsoleInteractorImpl.class);
 
     private final BookService service;
 
@@ -81,7 +85,7 @@ public class BookConsoleInteractorImpl implements ConsoleInteractor {
         } catch (NumberFormatException exception) {
             System.out.println("Inputted invalid value!");
         } catch (RuntimeException ex){
-            System.out.println(ex.getMessage());
+            log.error(ex.getMessage(), ex);
         }
     }
 
@@ -94,7 +98,7 @@ public class BookConsoleInteractorImpl implements ConsoleInteractor {
         } catch (NumberFormatException exception) {
             System.out.println("Inputted invalid value!");
         } catch (RuntimeException ex){
-            System.out.println(ex.getMessage());
+            log.error(ex.getMessage(), ex);
         }
     }
 }
