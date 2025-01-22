@@ -3,7 +3,6 @@ package com.kozel.bookstore.data.dao.impl;
 import com.kozel.bookstore.data.connection.DataSource;
 import com.kozel.bookstore.data.dao.BookDao;
 import com.kozel.bookstore.data.entity.Book;
-import com.kozel.bookstore.service.impl.BookServiceImpl;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
