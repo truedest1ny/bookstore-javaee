@@ -6,23 +6,19 @@ import com.kozel.bookstore.service.BookService;
 import com.kozel.bookstore.service.dto.BookDto;
 import com.kozel.bookstore.service.dto.BookDtoShowing;
 import com.kozel.bookstore.service.mapper.DataMapper;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
+
 
 import java.math.BigDecimal;
 import java.util.List;
 
-
+@Log4j2
+@RequiredArgsConstructor
 public class BookServiceImpl implements BookService {
 
-    private static final Logger log = LogManager.getLogger(BookServiceImpl.class);
     private final BookDao bookDao;
     private final DataMapper dataMapper;
-
-    public BookServiceImpl(BookDao bookDao, DataMapper dataMapper) {
-        this.bookDao = bookDao;
-        this.dataMapper = dataMapper;
-    }
 
     @Override
     public List<BookDto> getAll() {

@@ -4,21 +4,20 @@ package com.kozel.bookstore.service.consoleInteracor.impl;
 import com.kozel.bookstore.service.BookService;
 import com.kozel.bookstore.service.consoleInteracor.ConsoleInteractor;
 import com.kozel.bookstore.service.dto.BookDto;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.apache.commons.lang3.EnumUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+
 
 import java.util.Scanner;
 
+@Log4j2
+@RequiredArgsConstructor
 public class BookConsoleInteractorImpl implements ConsoleInteractor {
 
-    private static final Logger log = LogManager.getLogger(BookConsoleInteractorImpl.class);
 
     private final BookService service;
 
-    public BookConsoleInteractorImpl(BookService service) {
-        this.service = service;
-    }
 
     @Override
     public void initialization() {

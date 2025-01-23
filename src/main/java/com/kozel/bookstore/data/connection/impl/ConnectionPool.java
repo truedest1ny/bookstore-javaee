@@ -1,5 +1,6 @@
 package com.kozel.bookstore.data.connection.impl;
 
+import lombok.extern.log4j.Log4j2;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -10,10 +11,10 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingDeque;
 
 
+@Log4j2
 class ConnectionPool {
     private final BlockingQueue<ProxyConnection> freeConnections;
     private final int poolSize;
-    private static final Logger log = LogManager.getLogger(ConnectionPool.class);
 
     ConnectionPool (String url, String user, String password, int poolSize){
         this.poolSize = poolSize;

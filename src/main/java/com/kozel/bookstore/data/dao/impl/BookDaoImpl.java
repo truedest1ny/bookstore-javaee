@@ -3,16 +3,18 @@ package com.kozel.bookstore.data.dao.impl;
 import com.kozel.bookstore.data.connection.DataSource;
 import com.kozel.bookstore.data.dao.BookDao;
 import com.kozel.bookstore.data.entity.Book;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
+
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@Log4j2
+@RequiredArgsConstructor
 public class BookDaoImpl implements BookDao {
 
-    private static final Logger log = LogManager.getLogger(BookDaoImpl.class);
 
     private static final String ADD_BOOK_SQL =
             "INSERT INTO books (name, isbn, cover_id, author, published_year, price) " +
@@ -53,9 +55,6 @@ public class BookDaoImpl implements BookDao {
 
     private final DataSource dataSource;
 
-    public BookDaoImpl(DataSource dataSource) {
-        this.dataSource = dataSource;
-    }
 
     @Override
     public Long save(Book book) {

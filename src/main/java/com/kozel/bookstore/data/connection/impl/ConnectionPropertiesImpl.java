@@ -2,19 +2,17 @@ package com.kozel.bookstore.data.connection.impl;
 
 import com.kozel.bookstore.data.connection.ConnectionProperties;
 import com.kozel.bookstore.data.connection.DataSource;
+import lombok.RequiredArgsConstructor;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
+@RequiredArgsConstructor
 public class ConnectionPropertiesImpl implements ConnectionProperties {
 
     private final Properties PROPERTIES = new Properties();
     private final String FILE_NAME;
-
-    public ConnectionPropertiesImpl(String FILE_NAME) {
-        this.FILE_NAME = FILE_NAME;
-    }
 
 
 

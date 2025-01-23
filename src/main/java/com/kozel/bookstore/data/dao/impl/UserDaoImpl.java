@@ -3,16 +3,18 @@ package com.kozel.bookstore.data.dao.impl;
 import com.kozel.bookstore.data.connection.DataSource;
 import com.kozel.bookstore.data.dao.UserDao;
 import com.kozel.bookstore.data.entity.User;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
+
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@Log4j2
+@RequiredArgsConstructor
 public class UserDaoImpl implements UserDao {
 
-    private static final Logger log = LogManager.getLogger(UserDaoImpl.class);
     private static final String ADD_USER_SQL =
             "INSERT INTO users (first_name, last_name, email, login, password, role_id) " +
                     "VALUES (?, ?, ?, ?, ?, (SELECT id FROM roles WHERE enum_value = ?))";
@@ -57,9 +59,6 @@ public class UserDaoImpl implements UserDao {
 
     private final DataSource dataSource;
 
-    public UserDaoImpl(DataSource dataSource) {
-        this.dataSource = dataSource;
-    }
 
     @Override
     public Long save(User user) {

@@ -11,13 +11,15 @@ import com.kozel.bookstore.service.BookService;
 import com.kozel.bookstore.service.UserService;
 import com.kozel.bookstore.service.consoleInteracor.ConsoleInteractor;
 import com.kozel.bookstore.service.consoleInteracor.SwitchOption;
-import com.kozel.bookstore.service.impl.BookServiceImpl;
 import com.kozel.bookstore.service.impl.UserServiceImpl;
+import com.kozel.bookstore.service.impl.BookServiceImpl;
 import com.kozel.bookstore.service.mapper.DataMapper;
 import com.kozel.bookstore.service.mapper.DataMapperImpl;
+import lombok.RequiredArgsConstructor;
 
 import java.util.Scanner;
 
+@RequiredArgsConstructor
 public class SwitchOptionImpl implements SwitchOption {
     private final ConnectionProperties connectionProperties = new ConnectionPropertiesImpl("/application.properties");
     private final DataSource dataSource = connectionProperties.getProperties(
@@ -28,7 +30,7 @@ public class SwitchOptionImpl implements SwitchOption {
     private final BookDao bookDao = new BookDaoImpl(dataSource);
     private final UserDao userDao = new UserDaoImpl(dataSource);
     private final DataMapper dataMapper = new DataMapperImpl();
-    private final BookService bookService = new BookServiceImpl(bookDao, dataMapper);
+    private final BookService bookService = new BookServiceImpl(bookDao,dataMapper);
     private final UserService userService = new UserServiceImpl(userDao, dataMapper);
     private final ConsoleInteractor bookConsoleInteractor = new BookConsoleInteractorImpl(bookService);
     private final ConsoleInteractor userConsoleInteractor = new UserConsoleInteractorImpl(userService);

@@ -1,19 +1,19 @@
 package com.kozel.bookstore.data.connection.impl;
 
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+
 import java.sql.*;
 import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.Executor;
 
+@RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 class ProxyConnection implements Connection {
 
     private final Connection connection;
     private final ConnectionPool connectionPool;
 
-    ProxyConnection(Connection connection, ConnectionPool connectionPool) {
-        this.connection = connection;
-        this.connectionPool = connectionPool;
-    }
 
 
     void reallyClose() throws SQLException{

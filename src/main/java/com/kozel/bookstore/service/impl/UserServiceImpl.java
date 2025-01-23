@@ -8,21 +8,19 @@ import com.kozel.bookstore.service.dto.UserDto;
 import com.kozel.bookstore.service.dto.UserDtoShowing;
 import com.kozel.bookstore.service.dto.UserLoginDto;
 import com.kozel.bookstore.service.mapper.DataMapper;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
+
 
 import java.util.List;
 
+@Log4j2
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
 
-    private static final Logger log = LogManager.getLogger(UserServiceImpl.class);
     private final UserDao userDao;
     private final DataMapper dataMapper;
 
-    public UserServiceImpl(UserDao userDao, DataMapper dataMapper) {
-        this.userDao = userDao;
-        this.dataMapper = dataMapper;
-    }
 
     @Override
     public List<UserDto> getAll() {
