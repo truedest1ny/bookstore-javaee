@@ -1,8 +1,7 @@
 package com.kozel.bookstore.data.connection.impl;
 
 import lombok.extern.log4j.Log4j2;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+
 
 import java.sql.Connection;
 import java.sql.DriverManager;

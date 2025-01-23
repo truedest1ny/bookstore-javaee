@@ -2,8 +2,7 @@ package com.kozel.bookstore.data.connection.impl;
 
 import com.kozel.bookstore.data.connection.DataSource;
 import lombok.extern.log4j.Log4j2;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+
 
 import java.io.Closeable;
 import java.sql.Connection;
