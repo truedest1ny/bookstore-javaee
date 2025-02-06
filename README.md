@@ -46,6 +46,14 @@ There is a *Data Transfer Object* [BookDto](src/main/java/com/kozel/bookstore/se
 
 Also, there is an *interface* [BookService](src/main/java/com/kozel/bookstore/service/BookService.java) implementing basic CRUD operations and its implementation [BookServiceImpl](src/main/java/com/kozel/bookstore/service/impl/BookServiceImpl.java).
 
-Interface [DataSource](src/main/java/com/kozel/bookstore/data/connection/DataSource.java) has a method `getConnection()`, which is implemented by two classes: [DataSourceLocalImpl](src/main/java/com/kozel/bookstore/data/connection/impl/DataSourceLocalImpl.java) and [DataSourceRemoteImpl](src/main/java/com/kozel/bookstore/data/connection/impl/DataSourceRemoteImpl.java). The first one enables connection to the local database hosted on the device, while the second one creates a connection to a remote database server (in this project - `tembo.io`). 
+Interface [DataSource](src/main/java/com/kozel/bookstore/data/connection/DataSource.java) has a method `getConnection()`, which is implemented by class: [DataSourceImpl](src/main/java/com/kozel/bookstore/data/connection/impl/DataSourceImpl.java).
 
 Connection parameters are read from the file [application.properties](src/main/resources/application.properties) (contains both parameters for the local and remote database) through the methods `getPropertiesLocal()` and `getPropertiesRemote()` of the [ConnectionProperties](src/main/java/com/kozel/bookstore/data/connection/ConnectionProperties.java) class.
+
+## Hometask 3 (User)
+
+Added entity [User](src/main/java/com/kozel/bookstore/data/entity/User.java) and created all classes, Data and DTO similar to entity `Book`.
+
+The project now uses *Maven* for build. Its code is in [pom.xml](pom.xml) file where its configuration settings are described and all dependencies necessary for the project to work are included.
+
+*Logging* is connected to the project `(Log4j2)`. Its configuration settings are described in the [log4j2.xml](src/main/resources/log4j2.xml) file.
