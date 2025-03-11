@@ -13,13 +13,13 @@ public class ConnectionPropertiesImpl implements ConnectionProperties {
 
     private final Properties PROPERTIES = new Properties();
     private final String FILE_NAME;
+    
 
-
-
-    public DataSource getProperties(String urlProperties,
-                                         String userProperties,
-                                         String passwordProperties,
-                                         String poolSizeProperties) {
+    public DataSource getProperties(String driverProperties,
+                                    String urlProperties,
+                                    String userProperties,
+                                    String passwordProperties,
+                                    String poolSizeProperties) {
 
         try (InputStream inputStream = ConnectionPropertiesImpl.class.getResourceAsStream(FILE_NAME)) {
             PROPERTIES.load(inputStream);
@@ -28,6 +28,7 @@ public class ConnectionPropertiesImpl implements ConnectionProperties {
         }
 
         return new DataSourceImpl(
+                PROPERTIES.getProperty(driverProperties),
                 PROPERTIES.getProperty(urlProperties),
                 PROPERTIES.getProperty(userProperties),
                 PROPERTIES.getProperty(passwordProperties),

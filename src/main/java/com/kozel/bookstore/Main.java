@@ -12,6 +12,7 @@ public class Main {
         SwitchOption switchOption = new SwitchOptionImpl();
         switchOption.init();
 
+
     }
 
 

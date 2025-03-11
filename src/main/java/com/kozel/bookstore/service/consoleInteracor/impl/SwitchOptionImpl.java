@@ -23,6 +23,7 @@ import java.util.Scanner;
 public class SwitchOptionImpl implements SwitchOption {
     private final ConnectionProperties connectionProperties = new ConnectionPropertiesImpl("/application.properties");
     private final DataSource dataSource = connectionProperties.getProperties(
+            "DRIVER_REMOTE",
             "URI_REMOTE",
             "USER_REMOTE",
             "PASSWORD_REMOTE",

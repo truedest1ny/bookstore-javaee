@@ -12,9 +12,9 @@ public class DataSourceImpl implements DataSource, Closeable {
 
     private ConnectionPool connectionPool;
 
-    public DataSourceImpl(String url, String user, String password, int poolSize) {
+    public DataSourceImpl(String driver, String url, String user, String password, int poolSize) {
 
-        connectionPool = new ConnectionPool(url, user, password, poolSize);
+        connectionPool = new ConnectionPool(driver, url, user, password, poolSize);
         log.info("Connection pool created");
     }
 

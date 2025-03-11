@@ -15,11 +15,16 @@ class ConnectionPool {
     private final BlockingQueue<ProxyConnection> freeConnections;
     private final int poolSize;
 
-    ConnectionPool (String url, String user, String password, int poolSize){
+    ConnectionPool (String driver, String url, String user, String password, int poolSize){
         this.poolSize = poolSize;
         this.freeConnections = new LinkedBlockingDeque<>();
 
+
         try {
+
+            Class.forName(driver);
+            log.info("Database driver loaded");
+
 
             for (int i = 0; i < this.poolSize; i++)
             {
@@ -28,7 +33,7 @@ class ConnectionPool {
                 log.info("Connection created");
             }
 
-        } catch (SQLException ex) {
+        } catch (SQLException | ClassNotFoundException ex) {
             log.error(ex.getMessage(), ex);
         }
 
