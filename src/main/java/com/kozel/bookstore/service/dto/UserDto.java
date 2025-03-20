@@ -23,14 +23,4 @@ public class UserDto {
     }
 
 
-    @Override
-    public String toString() {
-        return "User " + id +
-                ": First name = " + firstName +
-                ", Last name = " + lastName +
-                ", Email = " + email +
-                ", Login = " + login +
-                ", Password = " + password +
-                ", Role = " + role + "\n";
-    }
 }
