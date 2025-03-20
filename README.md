@@ -38,7 +38,6 @@ There is also an *interface* [BookDao](src/main/java/com/kozel/bookstore/data/da
 
 *Class* [BookDaoImpl](src/main/java/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java) implements interface `BookDao` and carries out the methods described above.
 
-*Class* [Main](src/main/java/com/kozel/bookstore/Main.java) releases the logic of user interaction via command line, where user can input some commands `(ADD, GET, DELETE, EXIT)` for working with data about books.
 
 ## Hometask #2 (Service)
 
