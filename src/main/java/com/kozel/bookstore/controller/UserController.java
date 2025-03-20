@@ -43,28 +43,51 @@ public class UserController extends HttpServlet {
         @Override
         protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-            long id = Long.parseLong(req.getParameter("id"));
-
-            UserDto user = userService.getById(id);
-
             PrintWriter writer = resp.getWriter();
 
-            writer.printf("""
-                
-                <h1>User #%s:</h1>
-                <h2>First Name: <i>%s</i></h2>
-                <h3>Last Name: <i>%s</i></h3>
-                <h3>Email: <i>%s</i></h3>
-                <h3>Login: <i>%s</i></h3>
-                <h3>Role: <i>%s</i></h3>
-                <h3>TIME: <i>%s</i></h3>
-                
-                """,
-                    user.getId(), user.getFirstName(), user.getLastName(),
-                    user.getEmail(), user.getLogin(),
-                    user.getRole().toString(), LocalDateTime.now()
+            try {
 
-            );
+
+                long id = Long.parseLong(req.getParameter("id"));
+
+                UserDto user = userService.getById(id);
+
+
+                writer.printf("""
+                                
+                                <h1>User #%s:</h1>
+                                <h2>First Name: <i>%s</i></h2>
+                                <h3>Last Name: <i>%s</i></h3>
+                                <h3>Email: <i>%s</i></h3>
+                                <h3>Login: <i>%s</i></h3>
+                                <h3>Role: <i>%s</i></h3>
+                                <h3>TIME: <i>%s</i></h3>
+                                
+                                """,
+                        user.getId(), user.getFirstName(), user.getLastName(),
+                        user.getEmail(), user.getLogin(),
+                        user.getRole().toString(), LocalDateTime.now()
+
+                );
+            } catch (RuntimeException e) {
+                writer.print("""
+                    
+                        <!DOCTYPE html>
+                        <html lang="en">
+                          <head>
+                            <meta charset="UTF-8" />
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                            <title>Not Found!</title>
+                          </head>
+                          <body>
+                              <p>Error 404...</p>
+                              <p>Requested user with such ID was not found. Adjust your request.</p>
+                              <a href="/bookstore"> Back to mainpage</a>
+                          </body>
+                        </html>
+                        
+                        """);
+            }
         }
     }
 
