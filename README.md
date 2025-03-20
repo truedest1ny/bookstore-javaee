@@ -38,7 +38,6 @@ There is also an *interface* [BookDao](src/main/java/com/kozel/bookstore/data/da
 
 *Class* [BookDaoImpl](src/main/java/com/kozel/bookstore/data/dao/impl/BookDaoImpl.java) implements interface `BookDao` and carries out the methods described above.
 
-*Class* [Main](src/main/java/com/kozel/bookstore/Main.java) releases the logic of user interaction via command line, where user can input some commands `(ADD, GET, DELETE, EXIT)` for working with data about books.
 
 ## Hometask #2 (Service)
 
@@ -57,3 +56,17 @@ Added entity [User](src/main/java/com/kozel/bookstore/data/entity/User.java) and
 The project now uses *Maven* for build. Its code is in [pom.xml](pom.xml) file where its configuration settings are described and all dependencies necessary for the project to work are included.
 
 *Logging* is connected to the project `(Log4j2)`. Its configuration settings are described in the [log4j2.xml](src/main/resources/log4j2.xml) file.
+
+## Hometask 4 (Web HTTP)
+
+There is a Controller layer implemented in next classes: 
+- [MainPageController](src/main/java/com/kozel/bookstore/controller/MainPageController.java),being a servlet to the server's home page;
+- [BookController](src/main/java/com/kozel/bookstore/controller/BookController.java), which is a book information servlet;
+- [UserController](src/main/java/com/kozel/bookstore/controller/UserController.java) is a user information servlet;
+- [BooksController](src/main/java/com/kozel/bookstore/controller/BooksController.java) is a servlet of list of all books;
+- [UsersController](src/main/java/com/kozel/bookstore/controller/UsersController.java) is a servlet of list of all users.
+
+All these classes extend `HttpServlet` class and override the `doGet()` method. Servlets are registered using the `@WebServlet()` annotation.
+
+The project is packed into a `war` archive, as a result of which it can be deployed on the server (`Tomcat` in this case).
+

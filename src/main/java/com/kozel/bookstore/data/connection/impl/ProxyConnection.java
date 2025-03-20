@@ -17,11 +17,11 @@ class ProxyConnection implements Connection {
 
 
     void reallyClose() throws SQLException{
-       connectionPool.releaseConnection(this);
+       connection.close();
     }
     @Override
     public void close() throws SQLException {
-        connection.close();
+        connectionPool.releaseConnection(this);
     }
 
     @Override

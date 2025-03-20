@@ -11,13 +11,4 @@ public class BookDtoShowing {
     private String author;
     private Integer publishedYear;
 
-    @Override
-    public String toString() {
-        return "Book " + id +
-                ": name = " + name +
-                ", author = " + author +
-                ", publishedYear = " + publishedYear
-                + ";\n";
-
-    }
 }

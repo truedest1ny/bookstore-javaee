@@ -19,11 +19,4 @@ public class UserDtoShowing {
     }
 
 
-    @Override
-    public String toString() {
-        return "User " + id + " :" +
-                " E-mail - " + email +
-                ", Login - " + login +
-                ", Role - " + role + "\n";
-    }
 }
