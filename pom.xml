@@ -91,6 +91,7 @@
                 <artifactId>maven-war-plugin</artifactId>
                 <version>${maven-war-plugin.version}</version>
                 <configuration>
+                    <warName>bookstore</warName>
                     <outputDirectory>${env.CATALINA_HOME}/webapps</outputDirectory>
                 </configuration>
             </plugin>
