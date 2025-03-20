@@ -19,19 +19,22 @@ public class MainPageController extends HttpServlet {
         PrintWriter writer = resp.getWriter();
 
         writer.print("""
-                
+                <html>
+                <head>
+                </head>
+                <body>
                 <table>
-                    <tbody>
-                            <tr>
-                                <td><a href = "/books">1. Books</a></td>
-                            </tr>
-                
-                            <tr>
-                                <td><a href = "/users">2. Users</a></td>
-                            </tr>
-                    </tbody>
-                </table>
-                
+                     <tbody>
+                           <tr>
+                               <td><a href = "books">1. Books</a></td>
+                           </tr>
+                           <tr>
+                               <td><a href = "users">2. Users</a></td>
+                           </tr>
+                     </tbody>
+               </table>
+               </body>
+                </html>
                 """
         );
     }

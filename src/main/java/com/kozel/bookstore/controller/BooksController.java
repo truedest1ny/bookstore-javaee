@@ -55,7 +55,7 @@ public class BooksController extends HttpServlet {
                             <table>
                                 <tbody>
                             
-                            <tr><a href = "/book?id=%s">Book #%s: <i>%s</i></a><tr>
+                            <tr><a href = "book?id=%s">Book #%s: <i>%s</i></a><tr>
                             
                                 </tbody>
                             </table>

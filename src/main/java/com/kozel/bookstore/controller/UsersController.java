@@ -55,7 +55,7 @@ public class UsersController extends HttpServlet {
                             <table>
                                 <tbody>
                             
-                            <tr><a href = "/user?id=%s">User #%s: <i>%s</i></a><tr>
+                            <tr><a href = "user?id=%s">User #%s: <i>%s</i></a><tr>
                             
                                 </tbody>
                             </table>
