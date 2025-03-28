@@ -6,7 +6,6 @@ import com.kozel.bookstore.service.dto.UserDto;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 
-import java.time.LocalDateTime;
 
 @RequiredArgsConstructor
 public class UserCommand implements Command {
