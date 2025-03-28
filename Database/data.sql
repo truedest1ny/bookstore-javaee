@@ -26,7 +26,7 @@ INSERT INTO books (name, isbn, cover_id, author, published_year, price) VALUES
 	('A Christmas Carol', '9781213256452', (SELECT id FROM covers WHERE enum_value = 'SPECIAL'), 'Charles Dickens', 2024, 67.76),
 	('David Copperfield', '9784555633311', (SELECT id FROM covers WHERE enum_value = 'SOFT'), 'Charles Dickens', 2010, 123.00),
 	('A Tale of Two Cities', '9781332745888', (SELECT id FROM covers WHERE enum_value = 'SPECIAL'), 'Charles Dickens', 1996, 71.12),
-	('Treasure Island', '9784523996556', (SELECT id FROM covers WHERE enum_value = 'SOFT'), 'Robert Louis Stevenson', 2012, 34.56)
+	('Treasure Island', '9784523996556', (SELECT id FROM covers WHERE enum_value = 'SOFT'), 'Robert Louis Stevenson', 2012, 34.56);
 
 	-----------------------------------------------------------------------------------------------------------------------
 
