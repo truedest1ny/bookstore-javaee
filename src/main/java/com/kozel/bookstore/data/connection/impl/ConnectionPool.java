@@ -66,6 +66,7 @@ class ConnectionPool {
                 ProxyConnection connection = freeConnections.take();
                 connection.reallyClose();
                 log.info("Connection closed");
+
             } catch (SQLException | InterruptedException ex) {
                 log.error(ex.getMessage(), ex);
             }
