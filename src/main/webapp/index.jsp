@@ -4,8 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bookstore</title>
-    <link href="css/bootstrap.min.css" rel="stylesheet" />
     <link rel="shortcut icon" href="images/icons/brand_icon.png" />
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/tablestyle.css" rel="stylesheet" />
     <style>
       body {
         background-image: url(images/background.jpg);
@@ -14,31 +16,6 @@
         background-attachment: fixed;
         background-size: auto;
       }
-
-      .box {
-        display: flex;
-        justify-content: center;
-      }
-
-      .box-margin
-      {
-        margin-left: 4em;
-      }
-
-      .img-align {
-        margin-top: 3em;
-        text-align: center;
-      }
-
-      .top-text-size{
-        font-size: 36px;
-      }
-
-      .text-size
-      {
-        font-size: 24px;
-      }
-
     </style>
   </head>
   <body>

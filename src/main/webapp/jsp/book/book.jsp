@@ -6,8 +6,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Book #${book.id}</title>
-    <link href="css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="shortcut icon" href="images/icons/brand_icon.png" />
+   <link rel="shortcut icon" href="images/icons/brand_icon.png" />
+   <link href="css/bootstrap.min.css" rel="stylesheet" />
+   <link href="css/style.css" rel="stylesheet" />
+   <link href="css/tablestyle.css" rel="stylesheet" />
     <style>
       body {
         background-image: url(images/background.jpg);
@@ -15,44 +17,6 @@
         background-position: center center;
         background-attachment: fixed;
         background-size: auto;
-      }
-
-      table {
-        margin: auto;
-      }
-
-      th {
-        text-align: center;
-        vertical-align: middle;
-      }
-
-      td {
-        text-align: center;
-        vertical-align: middle;
-      }
-
-      .box {
-        display: flex;
-        justify-content: center;
-      }
-
-      .box-margin {
-        margin-left: 4em;
-      }
-
-      .table-position {
-        width: 60%;
-        margin: auto;
-        opacity: 0.8;
-      }
-
-      .button-margin {
-        margin-top: 4em;
-        margin-bottom: 4em;
-      }
-
-      .text-font-size {
-        font-size: 28px;
       }
     </style>
   </head>
@@ -106,7 +70,7 @@
         >
 
         <a
-          href="index.jsp"
+          href="/"
           class="btn btn-secondary btn-lg button-margin box-margin"
           >Back to mainpage</a
         >

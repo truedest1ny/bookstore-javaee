@@ -6,39 +6,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Users</title>
-    <link href="css/bootstrap.min.css" rel="stylesheet" />
     <link rel="shortcut icon" href="images/icons/brand_icon.png" />
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/tablestyle.css" rel="stylesheet" />
+
     <style>
-      body {
-        background-image: url(images/background.jpg);
-        background-repeat: no-repeat;
-        background-position: center center;
-        background-attachment: fixed;
-        background-size: auto;
-      }
-
-      th {
-        text-align: center;
-        vertical-align: middle;
-      }
-
-      td {
-        text-align: center;
-        vertical-align: middle;
-      }
-
-      .table-position {
-        width: 60%;
-        margin: auto;
-        opacity: 0.8;
-      }
-
-      .button-margin {
-        margin-top: 4em;
-        margin-bottom: 4em;
-      }
-    </style>
+     body {
+       background-image: url(images/background.jpg);
+       background-repeat: no-repeat;
+       background-position: center center;
+       background-attachment: fixed;
+       background-size: auto;
+     }
+        </style>
   </head>
+
   <body>
     <%@ include file="\jsp\navbar.jsp" %>
 
@@ -70,7 +53,7 @@
       </tbody>
     </table>
     <div class="container text-center my-5">
-      <a href="index.jsp" class="btn btn-secondary btn-lg button-margin"
+      <a href="/" class="btn btn-secondary btn-lg button-margin"
         >Back to mainpage</a
       >
     </div>

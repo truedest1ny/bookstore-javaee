@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Not Found!</title>
+    <link rel="shortcut icon" href="images/icons/brand_icon.png" />
     <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/tablestyle.css" rel="stylesheet" />
     <style>
       body {
         background-image: url(images/background.jpg);
@@ -13,26 +16,25 @@
         background-attachment: fixed;
         background-size: auto;
       }
-
-      .button-margin {
-        margin-top: 4em;
-      }
-
-      .text-margin {
-        margin-bottom: 1ex;
-      }
     </style>
   </head>
   <body>
+    <%@ include file="\jsp\navbar.jsp" %>
+
+    <p class="img-align">
+      <img src="images/icons/error_500_icon.png" width="130px" height="130px " />
+    </p>
+
     <div class="container text-center my-5">
-      <p class="display-1 text-margin">Error 404...</p>
+      <p class="display-1 text-margin">Error :(</p>
       <p class="display-6">
-        Requested resource with ID ${user.id} was not found. Adjust your
-        request.
+       Something went wrong with the server. Please try your request again later.
       </p>
-      <a href="index.jsp" class="btn btn-outline-primary btn-lg button-margin"
-        >Back to mainpage</a
-      >
-    </div>
+        <a
+          href="/"
+          class="btn btn-secondary btn-lg">
+          Back to mainpage
+          </a>
+      </div>
   </body>
 </html>
