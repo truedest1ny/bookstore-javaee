@@ -64,7 +64,7 @@ public class CommandFactory implements Closeable {
     public Command get(String commandParam){
        Command command = commandHashMap.get(commandParam);
         if (command == null) {
-            command = commandHashMap.get("error");
+            throw new IllegalArgumentException("Not found requested command " + "(" + commandParam + ")");
         }
         return command;
     }

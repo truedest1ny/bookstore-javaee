@@ -1,9 +1,11 @@
 package com.kozel.bookstore.controller.impl;
 
 import com.kozel.bookstore.controller.Command;
+import com.kozel.bookstore.controller.CommandResult;
 import com.kozel.bookstore.service.BookService;
 import com.kozel.bookstore.service.dto.BookDtoShowing;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
@@ -15,14 +17,17 @@ public class BooksCommand implements Command {
 
 
     @Override
-    public String process(HttpServletRequest req) {
-
+    public CommandResult process(HttpServletRequest req) {
 
         List<BookDtoShowing> books = bookService.getBooksDtoShort();
         req.setAttribute("books", books);
-        return "jsp/book/books.jsp";
+        return new CommandResult("jsp/book/books.jsp", HttpServletResponse.SC_OK);
 
+    }
 
+    @Override
+    public CommandResult process(HttpServletRequest req, Exception e) {
+        return null;
     }
 }
 

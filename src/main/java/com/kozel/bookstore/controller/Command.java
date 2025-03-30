@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 public interface Command {
 
-    String process(HttpServletRequest req);
+    CommandResult process(HttpServletRequest req);
+    CommandResult process(HttpServletRequest req, Exception e);
 }
 

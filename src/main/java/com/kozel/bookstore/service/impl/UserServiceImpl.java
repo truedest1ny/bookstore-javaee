@@ -7,6 +7,7 @@ import com.kozel.bookstore.service.dto.UserCreateDto;
 import com.kozel.bookstore.service.dto.UserDto;
 import com.kozel.bookstore.service.dto.UserDtoShowing;
 import com.kozel.bookstore.service.dto.UserLoginDto;
+import com.kozel.bookstore.service.exception.UserNotFoundException;
 import com.kozel.bookstore.service.mapper.DataMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -52,7 +53,7 @@ public class UserServiceImpl implements UserService {
         User user = userDao.findById(id);
         if (user == null)
         {
-            throw new RuntimeException("Cannot find book by id " + id);
+            throw new UserNotFoundException("Cannot find book by id " + id);
         }
         return dataMapper.toDto(user);
     }
@@ -98,7 +99,7 @@ public class UserServiceImpl implements UserService {
         User user = userDao.findByLogin(userLoginDto.getLogin());
 
         if (user == null){
-            throw new RuntimeException("No user with such login (" + userLoginDto.getLogin() +").");
+            throw new UserNotFoundException("No user with such login (" + userLoginDto.getLogin() +").");
         }
 
         if (!user.getPassword().equals(userLoginDto.getPassword())){

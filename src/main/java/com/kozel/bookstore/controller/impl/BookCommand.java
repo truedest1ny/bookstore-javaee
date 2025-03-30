@@ -1,8 +1,10 @@
 package com.kozel.bookstore.controller.impl;
 import com.kozel.bookstore.controller.Command;
+import com.kozel.bookstore.controller.CommandResult;
 import com.kozel.bookstore.service.BookService;
 import com.kozel.bookstore.service.dto.BookDto;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
 import java.time.LocalDateTime;
@@ -14,13 +16,22 @@ public class BookCommand implements Command {
 
 
     @Override
-    public String process(HttpServletRequest req){
+    public CommandResult process(HttpServletRequest req, Exception e) {
+        return null;
+    }
 
-            long id = Long.parseLong(req.getParameter("id"));
-            BookDto book = bookService.getById(id);
-            req.setAttribute("book", book);
+    @Override
+    public CommandResult process(HttpServletRequest req){
 
-            return ("jsp/book/book.jsp");
+        long id = Long.parseLong(req.getParameter("id"));
+        BookDto book = bookService.getById(id);
+        req.setAttribute("book", book);
+
+        return new CommandResult("jsp/book/book.jsp", HttpServletResponse.SC_OK);
         }
     }
+
+
+
+
 
