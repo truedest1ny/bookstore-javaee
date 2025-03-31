@@ -3,12 +3,12 @@ package com.kozel.bookstore.controller.impl;
 import com.kozel.bookstore.controller.Command;
 import com.kozel.bookstore.controller.CommandResult;
 import com.kozel.bookstore.service.exception.BookNotFoundException;
+import com.kozel.bookstore.service.exception.IllegalCommandException;
 import com.kozel.bookstore.service.exception.UserNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.sql.SQLException;
-import java.util.NoSuchElementException;
 
 
 public class ErrorCommand implements Command {
@@ -30,7 +30,7 @@ public class ErrorCommand implements Command {
             case SQLException sqlException ->
                     new CommandResult("jsp/error/sql_error.jsp", HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
 
-            case IllegalArgumentException illegalArgumentException ->
+            case IllegalCommandException illegalArgumentException ->
                     new CommandResult("jsp/error/404/command_not_found.jsp", HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             default ->
                     process(req);

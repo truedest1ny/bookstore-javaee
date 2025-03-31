@@ -10,6 +10,7 @@ import com.kozel.bookstore.data.dao.impl.BookDaoImpl;
 import com.kozel.bookstore.data.dao.impl.UserDaoImpl;
 import com.kozel.bookstore.service.BookService;
 import com.kozel.bookstore.service.UserService;
+import com.kozel.bookstore.service.exception.IllegalCommandException;
 import com.kozel.bookstore.service.impl.BookServiceImpl;
 import com.kozel.bookstore.service.impl.UserServiceImpl;
 import com.kozel.bookstore.service.mapper.DataMapper;
@@ -64,7 +65,7 @@ public class CommandFactory implements Closeable {
     public Command get(String commandParam){
        Command command = commandHashMap.get(commandParam);
         if (command == null) {
-            throw new IllegalArgumentException("Not found requested command " + "(" + commandParam + ")");
+            throw new IllegalCommandException("Not found requested command " + "(" + commandParam + ")");
         }
         return command;
     }
