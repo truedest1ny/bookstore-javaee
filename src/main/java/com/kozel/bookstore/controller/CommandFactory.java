@@ -15,7 +15,7 @@ import com.kozel.bookstore.service.impl.BookServiceImpl;
 import com.kozel.bookstore.service.impl.UserServiceImpl;
 import com.kozel.bookstore.service.mapper.DataMapper;
 import com.kozel.bookstore.service.mapper.DataMapperImpl;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.Closeable;
 import java.io.IOException;
@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-@Log4j2
+@Slf4j
 public class CommandFactory implements Closeable {
 
     public static final CommandFactory INSTANCE = new CommandFactory();
@@ -77,7 +77,7 @@ public class CommandFactory implements Closeable {
                 closeable.close();
             }
         } catch (IOException ex){
-            log.error(ex);
+            log.error(ex.getMessage());
         }
 
     }

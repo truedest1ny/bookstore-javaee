@@ -3,11 +3,11 @@ package com.kozel.bookstore.controller;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 
 
 @WebListener
-@Log4j2
+@Slf4j
 public class AppListener implements ServletContextListener {
 
 

@@ -10,12 +10,12 @@ import com.kozel.bookstore.service.dto.UserLoginDto;
 import com.kozel.bookstore.service.exception.UserNotFoundException;
 import com.kozel.bookstore.service.mapper.DataMapper;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 
 
 import java.util.List;
 
-@Log4j2
+@Slf4j
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
 

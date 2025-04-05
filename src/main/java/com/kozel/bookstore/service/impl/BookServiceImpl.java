@@ -8,13 +8,13 @@ import com.kozel.bookstore.service.dto.BookDtoShowing;
 import com.kozel.bookstore.service.exception.BookNotFoundException;
 import com.kozel.bookstore.service.mapper.DataMapper;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 
 
 import java.math.BigDecimal;
 import java.util.List;
 
-@Log4j2
+@Slf4j
 @RequiredArgsConstructor
 public class BookServiceImpl implements BookService {
 

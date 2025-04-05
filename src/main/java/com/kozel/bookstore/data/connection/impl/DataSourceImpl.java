@@ -1,13 +1,13 @@
 package com.kozel.bookstore.data.connection.impl;
 
 import com.kozel.bookstore.data.connection.DataSource;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 
 
 import java.io.Closeable;
 import java.sql.Connection;
 
-@Log4j2
+@Slf4j
 public class DataSourceImpl implements DataSource, Closeable {
 
     private ConnectionPool connectionPool;
