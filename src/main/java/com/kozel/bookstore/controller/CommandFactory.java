@@ -67,6 +67,10 @@ public class CommandFactory implements Closeable {
         commandHashMap.put("editUser", new EditUserCommand(userService));
         commandHashMap.put("deleteBook", new BookDeleteCommand(bookService));
         commandHashMap.put("deleteUser", new UserDeleteCommand(userService));
+        commandHashMap.put("creatingBook", new BookCreatingCommand());
+        commandHashMap.put("createBook", new BookCreateCommand(bookService));
+        commandHashMap.put("creatingUser", new UserCreatingCommand());
+        commandHashMap.put("createUser", new UserCreateCommand(userService));
 
     }
 

@@ -44,7 +44,7 @@
   <div class="form-group row element-padding">
     <label for="isbn" class="col-sm-2 col-form-label"><i><b>ISBN</i></b></label>
     <div class="col-sm-10">
-       <input type="text" class="form-control" id="isbn" name="isbn" pattern="[0-9]{3}" placeholder="Now : ${book.isbn}" required>
+       <input type="text" class="form-control" id="isbn" name="isbn" pattern="[0-9]{13}" placeholder="Now : ${book.isbn}" required>
        <small id="isbnHelp" class="form-text text-muted help-text-size">Enter the 13-digit code without spaces</small>
     </div>
 

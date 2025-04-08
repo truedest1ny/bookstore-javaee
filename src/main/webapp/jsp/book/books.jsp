@@ -26,7 +26,9 @@
     <div class="container text-center my-5">
       <p class="display-4">Books list</p>
       <p class="lead">The catalog includes a list of books.</p>
+      <a href="controller?command=creatingBook" class="btn btn-primary btn-lg">Add Book</a>
     </div>
+
 
     <table class="table table-position">
       <thead class="table-light">
