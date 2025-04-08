@@ -16,22 +16,23 @@ public class FrontController extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        super.doPost(req, resp);
+        requestProcess(req, resp);
     }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        requestProcess(req, resp);
+    }
 
+    private static void requestProcess(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String commandParameter = req.getParameter("command");
 
         try {
             Command command = CommandFactory.INSTANCE.get(commandParameter);
-
             CommandResult result = command.process(req);
             req.getRequestDispatcher(result.getPage()).forward(req, resp);
 
-        } catch (Exception e){
-
+        } catch (Exception e) {
             log.error(e.getMessage());
             String id = req.getParameter("id");
 
@@ -43,10 +44,7 @@ public class FrontController extends HttpServlet {
 
             resp.setStatus(result.getStatusCode());
             req.getRequestDispatcher(result.getPage()).forward(req, resp);
-
         }
-
-
-
     }
+
 }

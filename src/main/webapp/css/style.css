@@ -26,7 +26,12 @@
   opacity: 0.8;
 }
 
+.form-position {
+  max-width: 40%;
+}
+
 .img-align {
   margin-top: 3em;
   text-align: center;
 }
+

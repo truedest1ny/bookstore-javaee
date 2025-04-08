@@ -32,6 +32,9 @@ public class ErrorCommand implements Command {
 
             case IllegalCommandException illegalArgumentException ->
                     new CommandResult("jsp/error/404/command_not_found.jsp", HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+
+            case NumberFormatException numberFormatException ->
+                    new CommandResult("jsp/error/incorrect_input.jsp", HttpServletResponse.SC_BAD_REQUEST);
             default ->
                     process(req);
 

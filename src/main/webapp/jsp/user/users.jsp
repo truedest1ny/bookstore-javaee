@@ -37,6 +37,7 @@
           <th>E-mail</th>
           <th>Login</th>
           <th>Role</th>
+          <th>Action</th>
         </tr>
       </thead>
       <tbody>
@@ -48,6 +49,9 @@
             <td>${user.email}</td>
             <td>${user.login}</td>
             <td>${user.role}</td>
+            <td>
+              <a class="btn btn-primary btn-sm" href="controller?command=editUser&id=${user.id}">Edit</button>
+            </td>
           </tr>
         </c:forEach>
       </tbody>
