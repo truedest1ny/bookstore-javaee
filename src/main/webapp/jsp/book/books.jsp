@@ -35,7 +35,8 @@
           <th>Name</th>
           <th>Author</th>
           <th>Published Year</th>
-          <th>Action</th>
+          <th></th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -48,8 +49,12 @@
             <td>${book.author}</td>
             <td>${book.publishedYear}</td>
             <td>
-              <a class="btn btn-primary btn-sm" href="controller?command=editBook&id=${book.id}">Edit</button>
+               <a class="btn btn-primary btn-sm" href="controller?command=editBook&id=${book.id}">Edit</button>
             </td>
+            <td>
+               <a class="btn btn-secondary btn-sm" href="controller?command=deleteBook&id=${book.id}">Delete</button>
+            </td>
+
           </tr>
         </c:forEach>
       </tbody>

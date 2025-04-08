@@ -1,14 +1,8 @@
 package com.kozel.bookstore.controller;
 
 import com.kozel.bookstore.controller.impl.ErrorCommand;
-import com.kozel.bookstore.controller.impl.book.BookCommand;
-import com.kozel.bookstore.controller.impl.book.BooksCommand;
-import com.kozel.bookstore.controller.impl.book.EditBookCommand;
-import com.kozel.bookstore.controller.impl.book.UpdateBookCommand;
-import com.kozel.bookstore.controller.impl.user.EditUserCommand;
-import com.kozel.bookstore.controller.impl.user.UpdateUserCommand;
-import com.kozel.bookstore.controller.impl.user.UserCommand;
-import com.kozel.bookstore.controller.impl.user.UsersCommand;
+import com.kozel.bookstore.controller.impl.book.*;
+import com.kozel.bookstore.controller.impl.user.*;
 import com.kozel.bookstore.data.connection.ConnectionProperties;
 import com.kozel.bookstore.data.connection.DataSource;
 import com.kozel.bookstore.data.connection.impl.ConnectionPropertiesImpl;
@@ -71,6 +65,8 @@ public class CommandFactory implements Closeable {
         commandHashMap.put("editBook", new EditBookCommand(bookService));
         commandHashMap.put("updateUser", new UpdateUserCommand(userService));
         commandHashMap.put("editUser", new EditUserCommand(userService));
+        commandHashMap.put("deleteBook", new BookDeleteCommand(bookService));
+        commandHashMap.put("deleteUser", new UserDeleteCommand(userService));
 
     }
 
