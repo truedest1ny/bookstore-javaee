@@ -1,4 +1,4 @@
-package com.kozel.bookstore.controller.impl;
+package com.kozel.bookstore.controller.impl.user;
 
 import com.kozel.bookstore.controller.Command;
 import com.kozel.bookstore.controller.CommandResult;

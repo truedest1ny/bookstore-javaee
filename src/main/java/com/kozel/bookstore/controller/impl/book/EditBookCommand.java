@@ -1,28 +1,27 @@
-package com.kozel.bookstore.controller.impl;
+package com.kozel.bookstore.controller.impl.book;
 
 import com.kozel.bookstore.controller.Command;
 import com.kozel.bookstore.controller.CommandResult;
 import com.kozel.bookstore.service.BookService;
-import com.kozel.bookstore.service.dto.BookDtoShowing;
+import com.kozel.bookstore.service.dto.BookDto;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
-import java.util.List;
-
 @RequiredArgsConstructor
-public class BooksCommand implements Command {
+public class EditBookCommand implements Command {
 
     private final BookService bookService;
 
-
     @Override
     public CommandResult process(HttpServletRequest req) {
+        long id = Long.parseLong(req.getParameter("id"));
 
-        List<BookDtoShowing> books = bookService.getBooksDtoShort();
-        req.setAttribute("books", books);
-        return new CommandResult("jsp/book/books.jsp", HttpServletResponse.SC_OK);
+        BookDto book = bookService.getById(id);
+        req.setAttribute("book", book);
+        req.setAttribute("covers", BookDto.Cover.values());
 
+        return new CommandResult("jsp/book/update_book.jsp", HttpServletResponse.SC_OK);
     }
 
     @Override
