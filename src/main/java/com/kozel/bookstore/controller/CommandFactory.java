@@ -6,6 +6,7 @@ import com.kozel.bookstore.controller.impl.user.*;
 import com.kozel.bookstore.data.connection.ConnectionProperties;
 import com.kozel.bookstore.data.connection.DataSource;
 import com.kozel.bookstore.data.connection.impl.ConnectionPropertiesImpl;
+import com.kozel.bookstore.data.connection.impl.DataSourceImpl;
 import com.kozel.bookstore.data.dao.BookDao;
 import com.kozel.bookstore.data.dao.UserDao;
 import com.kozel.bookstore.data.dao.impl.BookDaoImpl;
@@ -40,12 +41,14 @@ public class CommandFactory implements Closeable {
 
 
         ConnectionProperties connectionProperties = new ConnectionPropertiesImpl("/application.properties");
-        DataSource dataSource = connectionProperties.getProperties(
-                "DRIVER_REMOTE",
-                "URI_REMOTE",
-                "USER_REMOTE",
-                "PASSWORD_REMOTE",
-                "CONNECTION_POOL_SIZE");
+
+        String driver = connectionProperties.getProperty("DRIVER_REMOTE");
+        String uri = connectionProperties.getProperty("URI_REMOTE");
+        String user = connectionProperties.getProperty("USER_REMOTE");
+        String password = connectionProperties.getProperty("PASSWORD_REMOTE");
+        int poolSize = Integer.parseInt(connectionProperties.getProperty("CONNECTION_POOL_SIZE"));
+
+        DataSource dataSource = new DataSourceImpl(driver, uri, user, password, poolSize);
 
         closeables.add(dataSource);
 

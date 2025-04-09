@@ -1,7 +1,6 @@
 package com.kozel.bookstore.data.connection.impl;
 
 import com.kozel.bookstore.data.connection.ConnectionProperties;
-import com.kozel.bookstore.data.connection.DataSource;
 import lombok.RequiredArgsConstructor;
 
 import java.io.IOException;
@@ -15,11 +14,7 @@ public class ConnectionPropertiesImpl implements ConnectionProperties {
     private final String FILE_NAME;
     
 
-    public DataSource getProperties(String driverProperties,
-                                    String urlProperties,
-                                    String userProperties,
-                                    String passwordProperties,
-                                    String poolSizeProperties) {
+    public String getProperty(String property) {
 
         try (InputStream inputStream = ConnectionPropertiesImpl.class.getResourceAsStream(FILE_NAME)) {
             PROPERTIES.load(inputStream);
@@ -27,12 +22,7 @@ public class ConnectionPropertiesImpl implements ConnectionProperties {
             throw new RuntimeException(ex);
         }
 
-        return new DataSourceImpl(
-                PROPERTIES.getProperty(driverProperties),
-                PROPERTIES.getProperty(urlProperties),
-                PROPERTIES.getProperty(userProperties),
-                PROPERTIES.getProperty(passwordProperties),
-                Integer.parseInt(PROPERTIES.getProperty(poolSizeProperties)));
+        return PROPERTIES.getProperty(property);
     }
 
 
