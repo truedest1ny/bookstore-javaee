@@ -5,15 +5,16 @@ import com.kozel.bookstore.data.entity.Book;
 import com.kozel.bookstore.service.BookService;
 import com.kozel.bookstore.service.dto.BookDto;
 import com.kozel.bookstore.service.dto.BookDtoShowing;
+import com.kozel.bookstore.service.exception.BookNotFoundException;
 import com.kozel.bookstore.service.mapper.DataMapper;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 
 
 import java.math.BigDecimal;
 import java.util.List;
 
-@Log4j2
+@Slf4j
 @RequiredArgsConstructor
 public class BookServiceImpl implements BookService {
 
@@ -50,7 +51,7 @@ public class BookServiceImpl implements BookService {
         Book book = bookDao.findById(id);
         if (book == null)
         {
-            throw new RuntimeException("Cannot find book by id " + id);
+            throw new BookNotFoundException("Cannot find book by id " + id);
         }
         return dataMapper.toDto(book);
     }

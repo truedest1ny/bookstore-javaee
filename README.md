@@ -60,13 +60,40 @@ The project now uses *Maven* for build. Its code is in [pom.xml](pom.xml) file w
 ## Hometask 4 (Web HTTP)
 
 There is a Controller layer implemented in next classes: 
-- [MainPageController](src/main/java/com/kozel/bookstore/controller/MainPageController.java),being a servlet to the server's home page;
-- [BookController](src/main/java/com/kozel/bookstore/controller/BookController.java), which is a book information servlet;
-- [UserController](src/main/java/com/kozel/bookstore/controller/UserController.java) is a user information servlet;
-- [BooksController](src/main/java/com/kozel/bookstore/controller/BooksController.java) is a servlet of list of all books;
-- [UsersController](src/main/java/com/kozel/bookstore/controller/UsersController.java) is a servlet of list of all users.
+- `MainPageController`,being a servlet to the server's home page;
+- `BookController`, which is a book information servlet;
+- `UserController` is a user information servlet;
+- `BooksController` is a servlet of list of all books;
+- `UsersController` is a servlet of list of all users.
 
 All these classes extend `HttpServlet` class and override the `doGet()` method. Servlets are registered using the `@WebServlet()` annotation.
 
 The project is packed into a `war` archive, as a result of which it can be deployed on the server (`Tomcat` in this case).
 
+## Hometask 5 (Patterns)
+
+Previous controller classes were reworked: the *Front Controller* design pattern was applied.
+
+A `FrontController` class of the same name was created, which is the only servlet of the application, the remaining classes were reworked into commands:
+
+1. **Book** entity:
+   - [BookCommand](src/main/java/com/kozel/bookstore/controller/impl/book/BookCommand.java) processes requests for information about a specific book;
+   - [BookCreateCommand](src/main/java/com/kozel/bookstore/controller/impl/book/BookCreateCommand.java) creates a new book;
+   - [BookCreatingCommand](src/main/java/com/kozel/bookstore/controller/impl/book/BookCreatingCommand.java) redirects to the page for creating a new book;
+   - [BookDeleteCommand](src/main/java/com/kozel/bookstore/controller/impl/book/BookDeleteCommand.java) deletes a book;
+   - [BooksCommand](src/main/java/com/kozel/bookstore/controller/impl/book/BooksCommand.java) displays a list of all books;
+   - [EditBookCommand](src/main/java/com/kozel/bookstore/controller/impl/book/EditBookCommand.java) directs to the book information change page;
+   - [UpdateBookCommand](src/main/java/com/kozel/bookstore/controller/impl/book/UpdateBookCommand.java) modifies information about the book.
+
+
+2. The commands for the **User** entity are similar to the commands for the **Book** entity:
+
+   - [EditUserCommand](src/main/java/com/kozel/bookstore/controller/impl/user/EditUserCommand.java);
+   - [UpdateUserCommand](src/main/java/com/kozel/bookstore/controller/impl/user/UpdateUserCommand.java);
+   - [UserCommand](src/main/java/com/kozel/bookstore/controller/impl/user/UserCommand.java);
+   - [UserCreateCommand](src/main/java/com/kozel/bookstore/controller/impl/user/UserCreateCommand.java);
+   - [UserCreatingCommand](src/main/java/com/kozel/bookstore/controller/impl/user/UserCreatingCommand.java);
+   - [UserDeleteCommand](src/main/java/com/kozel/bookstore/controller/impl/user/UserDeleteCommand.java);
+   - [UsersCommand](src/main/java/com/kozel/bookstore/controller/impl/user/UsersCommand.java).
+
+The creation of all the main components of the application takes place in the [CommandFactory](src/main/java/com/kozel/bookstore/controller/CommandFactory.java) class, which implements two design patterns at once: `Factory` and `Singleton` 

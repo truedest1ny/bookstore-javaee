@@ -1,6 +1,6 @@
 package com.kozel.bookstore.data.connection.impl;
 
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 
 
 import java.sql.Connection;
@@ -10,7 +10,7 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingDeque;
 
 
-@Log4j2
+@Slf4j
 class ConnectionPool {
     private final BlockingQueue<ProxyConnection> freeConnections;
     private final int poolSize;
@@ -66,6 +66,7 @@ class ConnectionPool {
                 ProxyConnection connection = freeConnections.take();
                 connection.reallyClose();
                 log.info("Connection closed");
+
             } catch (SQLException | InterruptedException ex) {
                 log.error(ex.getMessage(), ex);
             }

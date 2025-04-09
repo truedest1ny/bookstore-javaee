@@ -4,14 +4,14 @@ import com.kozel.bookstore.data.connection.DataSource;
 import com.kozel.bookstore.data.dao.UserDao;
 import com.kozel.bookstore.data.entity.User;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-@Log4j2
+@Slf4j
 @RequiredArgsConstructor
 public class UserDaoImpl implements UserDao {
 
